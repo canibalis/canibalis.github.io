@@ -25,7 +25,7 @@ img {display: block}
 .nav {position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); font-weight: 500; font-size: 15px; transition: color .15s}
 .nav > a {font: 400 24px/1 "DM Serif Text", serif}
 .nav div {display: flex; gap: 30px}
-.nav div a {opacity: .62; padding: 6px 0}
+.nav div a {white-space: nowrap; opacity: .62; padding: 6px 0}
 .nav div a:hover, .nav div a.on {opacity: 1}
 .nav.dark {color: #0f1419}
 .nav.over {background: var(--ink)}
@@ -46,7 +46,9 @@ img {display: block}
 .box p a {font-weight: 600; text-decoration: underline; text-underline-offset: 3px}
 .box .act {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px}
 
-.s0 .name {position: absolute; z-index: 5; left: 0; right: 0; bottom: -1.2vw; text-align: center; font: 400 25.4vw/.86 "DM Serif Text", serif; letter-spacing: -.045em; white-space: nowrap}
+.stain {--b: -1px; position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply; -webkit-mask: url(oc.webp) 50% calc(100% - var(--b)) / auto var(--oc) no-repeat; mask: url(oc.webp) 50% calc(100% - var(--b)) / auto var(--oc) no-repeat}
+.stain .name {color: #b3170c}
+.s0 .name {position: absolute; z-index: 3; left: 0; right: 0; bottom: -1.2vw; text-align: center; font: 400 25.4vw/.86 "DM Serif Text", serif; letter-spacing: -.045em; white-space: nowrap}
 .s0 .hi {position: absolute; z-index: 5; left: var(--pad); top: 24svh; width: 300px; font-size: 18px; line-height: 1.55}
 .links {position: absolute; z-index: 6; right: var(--pad); top: 23svh; display: grid; gap: 14px; width: 232px; list-style: none}
 .links a, .links button {display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 26px; border-radius: 99px; background: var(--bone); color: #1a0705; font: 600 18px/1.3 Poppins, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); transition: background .15s, color .15s}
@@ -60,7 +62,7 @@ img {display: block}
 .card {width: calc(var(--oc) * .33)}
 .s1 .box {padding: 30px 30px 32px; border-radius: 10px; background: linear-gradient(135deg, #6d1a13, #3a120f); outline: 1.5px solid #cbb3a1; outline-offset: -9px; box-shadow: 0 18px 40px rgba(0, 0, 0, .55); color: #efe4d8}
 .s1 h2 {font: 700 62px/1 Cinzel, serif; margin-bottom: 14px}
-.s1 .act > * {padding: 12px 24px; border-radius: 99px; background: #dbcab7; color: #150a09; box-shadow: inset 0 0 0 3px #dbcab7, inset 0 0 0 4.5px #150a09; font: 700 15px/1.3 Cinzel, serif}
+.s1 .act > * {padding: 12px 22px; border-radius: 99px; background: #dbcab7; color: #150a09; box-shadow: inset 0 0 0 3px #dbcab7, inset 0 0 0 4.5px #150a09; font: 700 15px/1.3 Cinzel, serif}
 .s1 .act > *:hover {background: #f2e8dc; box-shadow: inset 0 0 0 3px #f2e8dc, inset 0 0 0 4.5px #150a09}
 
 .s2 {background: #dcebf5; color: #0f1419; font-family: "DM Sans", sans-serif}
@@ -90,8 +92,8 @@ img {display: block}
 .full figure > div {display: grid; gap: 1.2vw; margin-top: 1.2vw}
 .full button {display: block; width: 100%; cursor: zoom-in}
 .full img {width: 100%; height: auto}
-.bio {display: flex; justify-content: center; gap: 30px; padding: 90px var(--pad) 100px; background: var(--ink)}
-.bio img {width: 104px; height: 104px; border-radius: 50%; border: 2px solid var(--bone); object-fit: cover}
+.bio {display: flex; justify-content: center; align-items: center; gap: 48px; padding: 90px var(--pad) 100px; background: var(--ink)}
+.bio img {width: 260px; height: 260px; flex: none; border-radius: 50%; object-fit: cover}
 .bio div {max-width: 600px}
 .bio h2 {font: 400 34px/1.1 "DM Serif Text", serif; letter-spacing: -.02em; margin-bottom: 12px}
 .bio p {font-size: 16px; line-height: 1.65}
@@ -123,6 +125,8 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.nav div {gap: 16px}
 	.oc {bottom: 12svh}
 	.s0 .oc {bottom: 148px}
+	.stain {--b: 148px; mix-blend-mode: normal}
+	.stain .name {color: rgba(122, 10, 5, .88)}
 	.s0 .hi {display: none}
 	.s0 .name {bottom: 152px}
 	.s0 .in::after {content: ""; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 150px; background: #0c0404}
@@ -149,17 +153,18 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.tabs {gap: 10px; padding-bottom: 14px}
 	.tabs button {flex-basis: 98px; font-size: 12px}
 	.view.big img {width: 1100px; max-width: none}
-	.bio {gap: 16px; padding: 48px 20px 60px}
-	.bio img {width: 64px; height: 64px; flex: none}
-	.bio h2 {font-size: 28px; margin-bottom: 8px}
-	.bio p {font-size: 14.5px; line-height: 1.6}
+	.bio {display: grid; grid-template-columns: auto 1fr; gap: 0 20px; padding: 44px 24px 60px}
+	.bio > div {display: contents}
+	.bio img {width: 124px; height: 124px; margin-bottom: 24px}
+	.bio h2 {font-size: 44px; margin-bottom: 24px}
+	.bio p {grid-column: 1/-1; font-size: 15.5px; line-height: 1.65}
 }
 </style>
 </head>
 <body>
 <nav class="nav">
   <a href="#home" data-go="home">canibalis</a>
-  <div><a href="#about" data-go="about">about</a><a href="#tarot" data-go="0">tarot</a><a href="#social" data-go="1">social</a><a href="#profile" data-go="2">my profile</a></div>
+  <div><a href="#about" data-go="about">about</a><a href="#profile" data-go="2">my profile</a></div>
 </nav>
 
 <header class="home s0"><div class="in">
@@ -167,6 +172,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
   <p class="hi">i write bots and make css themes for janitor profiles.</p>
   <img class="oc" src="oc.webp" alt="my oc, a pale girl with white hair tied up, in a white shirt with straps around her arms">
   <h1 class="name">canibalis</h1>
+<div class="stain" aria-hidden="true"><span class="name">canibalis</span></div>
   <ul class="links">
     <li><a href="https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis">janitor<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
     <li><a href="https://payhip.com/canibals">payhip<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
@@ -176,7 +182,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 </div></header>
 
 <section class="bio" id="about">
-  <img src="cara-p.webp" alt="my icon, a black, white and red portrait of a girl with long black hair">
+  <img src="cara-p.webp?v=3" alt="my icon, a black, white and red portrait of a girl with long black hair">
   <div>
     <h2>i'm cani</h2>
     <p>i'm latina, an artist, and i never really stopped being the weird little girl on the computer.</p>
@@ -199,7 +205,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
     <img class="pc card" src="t-torre.webp" alt="" style="--r: 4deg; left: calc(50% + var(--oc) * .17); top: 32svh">
     <img class="fr" src="t-moldura.webp" alt="">
     <img class="oc" src="oc.webp" alt="">
-    <div class="box"><h2>tarot</h2><p>i made this one for <a href="https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i">@canibaI</a>. she's a very important friend i met on janitor, and she's my tarot reader.</p><p>i had a really old tarot css and thought "hm, why not do something like that again?"</p><div class="act"><button data-see="tarot">see the whole page</button></div></div>
+    <div class="box"><h2>tarot</h2><p>i made this one for <a href="https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i">@canibaI</a>. she's a very important friend i met on janitor, and she's my tarot reader.</p><p>i had a really old tarot css and thought "hm, why not do something like that again?"</p><div class="act"><a href="https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i">see it live</a><button data-see="tarot">see the whole page</button></div></div>
   </div></section>
 
   <section class="sc s2" inert><div class="in">
@@ -207,13 +213,13 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
     <div class="pc fo" style="right: var(--pad); top: 12svh; width: 60vw"><img src="s-following.webp" alt=""></div>
     <div class="pc ft" style="right: var(--pad); top: calc(14svh + 8.7vw); width: min(41vw, 72svh)"><img src="s-fotos.webp" alt=""></div>
     <img class="oc" src="oc.webp" alt="">
-    <div class="box"><div class="who"><img src="cara-p.webp" alt=""><div><b>cani</b><span>@canibalis</span></div></div><h2>social</h2><p>your profile as a social media page. bots show up as posts, your friends stay on top and the photos open when you click.</p><p>it has light and dark mode. it's free, or pay what you want.</p><div class="act"><a href="https://payhip.com/b/UgVMu">get it on payhip</a><button data-see="social">see the whole page</button></div></div>
+    <div class="box"><div class="who"><img src="cara-p.webp?v=3" alt=""><div><b>cani</b><span>@canibalis</span></div></div><h2>social</h2><p>your profile as a social media page. bots show up as posts, your friends stay on top and the photos open when you click.</p><p>it has light and dark mode. it's free, or pay what you want.</p><div class="act"><a href="https://payhip.com/b/UgVMu">get it on payhip</a><button data-see="social">see the whole page</button></div></div>
   </div></section>
 
   <section class="sc s3" inert><div class="in">
     <img class="bg" src="mato.webp" alt="">
     <div class="pc bo" style="left: var(--pad); top: 13svh; width: min(41vw, 84svh)"><img src="m-bots.webp" alt=""></div>
-    <div class="pc ab" style="right: var(--pad); top: 13svh; width: min(25vw, 350px)"><img src="m-about.webp" alt=""></div>
+    <div class="pc ab" style="right: var(--pad); top: 13svh; width: min(25vw, 350px)"><img src="m-about.webp?v=3" alt=""></div>
     <div class="pc mp" style="right: var(--pad); top: calc(15.5svh + min(25vw, 350px) * 1.327); width: min(25vw, 350px)"><img src="m-post.webp" alt=""></div>
     <img class="oc" src="oc.webp" alt="">
     <div class="box"><h2>my profile</h2><p>this one is the css of my own profile :p</p><div class="act"><a href="https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis">see it live</a><button data-see="profile">see the whole page</button></div></div>
@@ -230,7 +236,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
     <figure><figcaption>social</figcaption><button data-see="social"><img src="g-social.webp" alt="full page of the social css" loading="lazy" decoding="async" width="1280" height="2470"></button>
       <div><button data-see="social" data-v="filtro"><img src="p-social-filtro.webp" alt="social css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="menu"><img src="p-social-menu.webp" alt="social css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="notif"><img src="p-social-notif.webp" alt="social css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="escuro"><img src="p-social-escuro.webp" alt="social css, dark mode" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="foto"><img src="p-social-foto.webp" alt="social css, photo open" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="story"><img src="p-social-story.webp" alt="social css, story" loading="lazy" decoding="async" width="1280" height="800"></button></div>
     </figure>
-    <figure><figcaption>my profile</figcaption><button data-see="profile"><img src="g-profile.webp" alt="full page of the css of my profile" loading="lazy" decoding="async" width="1280" height="3723"></button>
+    <figure><figcaption>my profile</figcaption><button data-see="profile"><img src="g-profile.webp?v=3" alt="full page of the css of my profile" loading="lazy" decoding="async" width="1280" height="3723"></button>
       <div><button data-see="profile" data-v="filtro"><img src="p-profile-filtro.webp" alt="profile css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="profile" data-v="menu"><img src="p-profile-menu.webp" alt="profile css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="profile" data-v="notif"><img src="p-profile-notif.webp" alt="profile css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button></div>
     </figure>
   </div>
@@ -239,7 +245,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 <section class="end">
   <h2>want a css made for you?</h2>
   <p>message me on discord and we figure it out there.</p>
-  <button class="btn" data-copy>copy @selfvulnerans</button>
+  <button class="btn" data-copy>copy @eroguroism</button>
 </section>
 
 <dialog aria-label="css prints">
@@ -250,14 +256,16 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 
 <script>
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const stage = $('.stage'), sc = $$('.sc'), inn = $$('.sc .in'), nav = $('.nav'), full = $('.full'), bio = $('.bio'), name = $('.name'), STEP = 1.3, HOLD = .4;
+const stage = $('.stage'), sc = $$('.sc'), inn = $$('.sc .in'), nav = $('.nav'), full = $('.full'), bio = $('.bio'), names = $$('.name'), STEP = 1.3, HOLD = .4;
 const goes = $$('div a', nav), last = sc.map(() => -1);
 let H = 1, W = 1, top0 = 0, topF = 0, topB = 0, cur = -1, dark, over, on;
 function fit() {
-	name.style.fontSize = '100px';
-	const r = document.createRange();
-	r.selectNodeContents(name);
-	name.style.fontSize = 100 * innerWidth * .94 / r.getBoundingClientRect().width + 'px';
+	names.forEach(n => {
+		n.style.fontSize = '100px';
+		const r = document.createRange();
+		r.selectNodeContents(n);
+		n.style.fontSize = 100 * innerWidth * .94 / r.getBoundingClientRect().width + 'px';
+	});
 }
 function size() {
 	H = $('.pin').offsetHeight;
@@ -306,7 +314,7 @@ nav.onclick = e => {
 $$('[data-copy]').forEach(b => {
 	const el = $('span', b) || b, old = el.textContent;
 	b.onclick = async () => {
-		try {await navigator.clipboard.writeText('selfvulnerans'); el.textContent = 'copied!'} catch {el.textContent = 'selfvulnerans'}
+		try {await navigator.clipboard.writeText('eroguroism'); el.textContent = 'copied!'} catch {el.textContent = 'eroguroism'}
 		setTimeout(() => el.textContent = old, 1800);
 	};
 });
@@ -316,7 +324,7 @@ const PRINTS = {
 	social: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["escuro", "dark mode"], ["foto", "photo open"], ["story", "story"], ["cel", "on phone"]],
 	profile: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
 };
-const pic = (t, v) => `${t}-${v}.webp`;
+const pic = (t, v) => `${t}-${v}.webp?v=3`;
 const mini = (t, v) => `p-${t}-${v}.webp`;
 function show(t, v) {
 	const im = $('img', view);
