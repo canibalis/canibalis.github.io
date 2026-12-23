@@ -30,13 +30,16 @@ img {display: block}
 .nav.dark {color: #0f1419}
 .nav.over {background: var(--ink)}
 
-.stage {position: relative; height: 550svh}
-.pin {position: sticky; top: 0; height: 100svh; overflow: hidden}
-.sc {--p: 0; position: absolute; inset: 0; overflow: hidden; clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0)}
-.sc:first-child {--p: 1}
-.sc > .bg {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover}
+.stage {position: relative; height: 360svh}
+.home {position: relative; height: 100svh; overflow: hidden}
+.pin {position: sticky; top: 0; height: 100svh; overflow: hidden; contain: strict}
+.sc {position: absolute; inset: 0; overflow: hidden; will-change: transform; contain: strict}
+.sc + .sc {visibility: hidden; transform: translate3d(0, 100%, 0)}
+.in {position: absolute; inset: 0; will-change: transform}
+.sc + .sc .in {transform: translate3d(0, -100%, 0)}
+.in > .bg {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover}
 .oc {position: absolute; z-index: 4; left: 50%; bottom: -1px; height: var(--oc); transform: translateX(-50%)}
-.pc {position: absolute; z-index: 2; transform: translateY(calc((1 - var(--p)) * 90px)) rotate(var(--r, 0deg))}
+.pc {position: absolute; z-index: 2; transform: rotate(var(--r, 0deg))}
 .box {position: absolute; z-index: 6; left: var(--pad); bottom: 6svh; width: 372px}
 .box p {font-size: 15px; line-height: 1.55}
 .box p + p {margin-top: 9px}
@@ -45,23 +48,19 @@ img {display: block}
 
 .s0 .name {position: absolute; z-index: 5; left: 0; right: 0; bottom: -1.2vw; text-align: center; font: 400 25.4vw/.86 "DM Serif Text", serif; letter-spacing: -.045em; white-space: nowrap}
 .s0 .hi {position: absolute; z-index: 5; left: var(--pad); top: 24svh; width: 300px; font-size: 18px; line-height: 1.55}
-.links {position: absolute; z-index: 6; right: var(--pad); top: 22svh; display: grid; justify-items: end; list-style: none}
-.links a, .links button {display: block; font: 400 clamp(28px, 2.9vw, 44px)/1.32 "DM Serif Text", serif}
-.links a:hover, .links button:hover {font-style: italic; color: #d8382b}
+.links {position: absolute; z-index: 6; right: var(--pad); top: 23svh; display: grid; gap: 14px; width: 232px; list-style: none}
+.links a, .links button {display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 15px 26px; border-radius: 99px; background: var(--bone); color: #1a0705; font: 600 18px/1.3 Poppins, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); transition: background .15s, color .15s}
+.links svg {width: 17px; height: 17px; flex: none}
+.links a:hover, .links button:hover {background: #a81d12; color: #fff}
 
 .s1 {background: #1a0c0b}
-.s1 > .bg {object-position: 50% 78%}
+.s1 .in > .bg {object-position: 50% 78%}
 .s1::before {content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 20svh; background: linear-gradient(#120606 35%, transparent)}
-.s1 .fr {position: absolute; z-index: 3; left: 50%; bottom: -3svh; width: calc(var(--oc) * .62); height: calc(var(--oc) * .93); margin-left: calc(var(--oc) * -.31); padding: 1.6svh; border-radius: 18px; background: linear-gradient(160deg, #ebe1d4, #d5c1ae 55%, #b3a395); box-shadow: 0 0 60px rgba(0, 0, 0, .6)}
-.s1 .fr div {height: 100%; border-radius: 9px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #cfae8e, #8f3422 52%, #3a0d08)}
-.s1 .fr img {width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply}
-.card {width: calc(var(--oc) * .33); padding: 7px 7px 9px; border-radius: 12px; background: linear-gradient(155deg, #f2eae1, #cdb9a7); box-shadow: 0 10px 26px rgba(0, 0, 0, .6)}
-.card img {width: 100%; border-radius: 6px; mix-blend-mode: multiply}
-.card.v {background: linear-gradient(#a3211a, #4c110c)}
-.card.v img {filter: invert(1) sepia(.35); mix-blend-mode: screen}
+.s1 .fr {position: absolute; z-index: 3; left: 50%; bottom: -3svh; width: calc(var(--oc) * .62); height: calc(var(--oc) * .93); margin-left: calc(var(--oc) * -.31)}
+.card {width: calc(var(--oc) * .33)}
 .s1 .box {padding: 30px 30px 32px; border-radius: 10px; background: linear-gradient(135deg, #6d1a13, #3a120f); outline: 1.5px solid #cbb3a1; outline-offset: -9px; box-shadow: 0 18px 40px rgba(0, 0, 0, .55); color: #efe4d8}
 .s1 h2 {font: 700 62px/1 Cinzel, serif; margin-bottom: 14px}
-.s1 .act > * {padding: 11px 20px; border-radius: 5px; background: #dbcab7; color: #150a09; box-shadow: inset 0 0 0 3px #dbcab7, inset 0 0 0 4.5px #150a09; font: 700 15px/1.3 Cinzel, serif}
+.s1 .act > * {padding: 12px 24px; border-radius: 99px; background: #dbcab7; color: #150a09; box-shadow: inset 0 0 0 3px #dbcab7, inset 0 0 0 4.5px #150a09; font: 700 15px/1.3 Cinzel, serif}
 .s1 .act > *:hover {background: #f2e8dc; box-shadow: inset 0 0 0 3px #f2e8dc, inset 0 0 0 4.5px #150a09}
 
 .s2 {background: #dcebf5; color: #0f1419; font-family: "DM Sans", sans-serif}
@@ -77,10 +76,8 @@ img {display: block}
 .s2 .act > *:first-child:hover {background: #0e5f99}
 
 .s3 {background: #0a0000; color: #dde1e4; font-family: "DM Sans", sans-serif}
-.s3 > .bg {filter: brightness(.8)}
-.s3 .oc {filter: brightness(.86)}
-.s3 .pc img {width: 100%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .5)}
-.s3 .box {padding: 26px 28px 28px; border-radius: 20px; background: rgba(28, 6, 6, .74); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(221, 225, 228, .12)}
+.s3 .pc img {width: 100%; border-radius: 20px}
+.s3 .box {padding: 26px 28px 28px; border-radius: 20px; background: rgba(28, 6, 6, .95); box-shadow: inset 0 0 0 1px rgba(221, 225, 228, .12)}
 .s3 h2 {font: 400 64px/1 "DM Serif Text", serif; letter-spacing: -.03em; margin-bottom: 10px}
 .s3 .act > * {padding: 11px 22px; border-radius: 99px; font-weight: 700; font-size: 15px; box-shadow: inset 0 0 0 1px rgba(221, 225, 228, .4)}
 .s3 .act > *:first-child {background: #dde1e4; color: #0f0000}
@@ -93,16 +90,16 @@ img {display: block}
 .full figure > div {display: grid; gap: 1.2vw; margin-top: 1.2vw}
 .full button {display: block; width: 100%; cursor: zoom-in}
 .full img {width: 100%; height: auto}
-.end {position: relative; z-index: 2; background: var(--ink)}
-.about {display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100svh}
-.about > img {width: 100%; height: 100svh; min-height: 0; max-height: 100svh; position: sticky; top: 0; object-fit: cover; object-position: 50% 20%}
-.about > div {padding: 16svh var(--pad) 12svh 7vw; max-width: 780px}
-.about h2 {font: 400 clamp(44px, 5.6vw, 84px)/1 "DM Serif Text", serif; letter-spacing: -.03em; margin-bottom: 30px}
-.about p {max-width: 56ch; margin-bottom: 18px; font-size: 17px; line-height: 1.7}
-.about .lead {max-width: 24em; margin-bottom: 26px; font: 400 clamp(23px, 2vw, 29px)/1.35 "DM Serif Text", serif}
-.about h3 {font: 400 34px/1.2 "DM Serif Text", serif; margin: 64px 0 14px}
-.btn {display: inline-block; margin-top: 8px; padding: 13px 26px; background: var(--blood); font-weight: 600}
-.btn:hover {background: #9c1d13}
+.bio {display: flex; justify-content: center; gap: 30px; padding: 90px var(--pad) 100px; background: var(--ink)}
+.bio img {width: 104px; height: 104px; border-radius: 50%; border: 2px solid var(--bone); object-fit: cover}
+.bio div {max-width: 600px}
+.bio h2 {font: 400 34px/1.1 "DM Serif Text", serif; letter-spacing: -.02em; margin-bottom: 12px}
+.bio p {font-size: 16px; line-height: 1.65}
+.bio p + p {margin-top: 11px}
+.end {position: relative; z-index: 2; padding: 4svh var(--pad) 16svh; background: var(--ink); text-align: center}
+.end h2 {font: 400 clamp(32px, 4vw, 60px)/1.1 "DM Serif Text", serif; letter-spacing: -.03em; margin-bottom: 14px}
+.btn {display: inline-block; margin-top: 24px; padding: 15px 30px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; transition: background .15s, color .15s}
+.btn:hover {background: #a81d12; color: #fff}
 
 dialog {width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: #0c0404; color: var(--bone); overflow: hidden}
 dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
@@ -125,12 +122,12 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.nav > a {font-size: 21px}
 	.nav div {gap: 16px}
 	.oc {bottom: 12svh}
-	.s0 .oc {bottom: 15svh}
+	.s0 .oc {bottom: 148px}
 	.s0 .hi {display: none}
-	.s0 .name {bottom: 15.5svh; font-size: 25vw}
-	.s0::after {content: ""; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 16svh; background: #0c0404}
-	.links {left: 20px; right: 20px; top: auto; bottom: 3.2svh; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px}
-	.links a, .links button {font-size: 24px; line-height: 1.5}
+	.s0 .name {bottom: 152px}
+	.s0 .in::after {content: ""; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 150px; background: #0c0404}
+	.links {left: 20px; right: 20px; top: auto; bottom: 20px; width: auto; grid-template-columns: 1fr 1fr; gap: 10px}
+	.links a, .links button {padding: 12px 20px; font-size: 16px}
 	.box, .s1 .box, .s2 .box, .s3 .box {left: 14px; right: 14px; bottom: 14px; width: auto; padding: 22px}
 	.s1 .box {padding: 26px}
 	.box .act {margin-top: 14px}
@@ -139,7 +136,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.s3 h2 {font-size: 50px}
 	.s2 .who {display: none}
 	.s1 .fr {bottom: 9svh}
-	.s1 > .bg {object-position: 30% 100%}
+	.s1 .in > .bg {object-position: 30% 100%}
 	.s2 .pc:not(.fo):not(.ft), .s3 .ab, .s3 .mp {display: none}
 	.s2 .fo {left: 14px; right: 14px !important; top: 9svh !important; width: auto !important}
 	.s2 .ft {left: 14px; right: 14px !important; top: calc(10.5svh + 14vw) !important; width: auto !important}
@@ -152,97 +149,98 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.tabs {gap: 10px; padding-bottom: 14px}
 	.tabs button {flex-basis: 98px; font-size: 12px}
 	.view.big img {width: 1100px; max-width: none}
-	.about {display: block}
-	.about > img {position: static; height: 88vw}
-	.about > div {padding: 44px 20px 64px}
-	.about h3 {margin-top: 44px}
+	.bio {gap: 16px; padding: 48px 20px 60px}
+	.bio img {width: 64px; height: 64px; flex: none}
+	.bio h2 {font-size: 28px; margin-bottom: 8px}
+	.bio p {font-size: 14.5px; line-height: 1.6}
 }
-@media (prefers-reduced-motion: reduce) {.pc {transform: rotate(var(--r, 0deg))}}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a href="#home" data-go="0">canibalis</a>
-  <div><a href="#tarot" data-go="1">tarot</a><a href="#social" data-go="2">social</a><a href="#profile" data-go="3">my profile</a><a href="#about" data-go="about">about</a></div>
+  <a href="#home" data-go="home">canibalis</a>
+  <div><a href="#about" data-go="about">about</a><a href="#tarot" data-go="0">tarot</a><a href="#social" data-go="1">social</a><a href="#profile" data-go="2">my profile</a></div>
 </nav>
+
+<header class="home s0"><div class="in">
+  <img class="bg" src="fundo.webp" alt="">
+  <p class="hi">i write bots and make css themes for janitor profiles.</p>
+  <img class="oc" src="oc.webp" alt="my oc, a pale girl with white hair tied up, in a white shirt with straps around her arms">
+  <h1 class="name">canibalis</h1>
+  <ul class="links">
+    <li><a href="https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis">janitor<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+    <li><a href="https://payhip.com/canibals">payhip<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+    <li><a href="https://ko-fi.com/canibalist">ko-fi<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+    <li><button data-copy><span>discord</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"/><path d="M10.5 2.5H4A1.5 1.5 0 0 0 2.5 4v6.5"/></svg></button></li>
+  </ul>
+</div></header>
+
+<section class="bio" id="about">
+  <img src="cara-p.webp" alt="my icon, a black, white and red portrait of a girl with long black hair">
+  <div>
+    <h2>i'm cani</h2>
+    <p>i'm latina, an artist, and i never really stopped being the weird little girl on the computer.</p>
+    <p>i graduated in systems development in 2022 and ended up hating pretty much all of it. css is the one thing that stuck. i do it as a hobby, and it's how i get to make art with what i studied.</p>
+    <p>when i'm not making themes i'm probably working, gaming or way too deep into some occult practice.</p>
+    <p>i love mitski and days with a blue sky.</p>
+  </div>
+</section>
 
 <div class="stage">
 <div class="pin">
-  <section class="sc s0">
-    <img class="bg" src="fundo.webp" alt="">
-    <p class="hi">i'm cani. i write bots and make css themes for janitor profiles.</p>
-    <img class="oc" src="oc.webp" alt="my oc, a pale girl with white hair tied up, in a white shirt with straps around her arms">
-    <h1 class="name">canibalis</h1>
-    <ul class="links">
-      <li><a href="https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis">janitor</a></li>
-      <li><a href="https://payhip.com/canibals">payhip</a></li>
-      <li><a href="https://ko-fi.com/canibalist">ko-fi</a></li>
-      <li><button data-copy>discord</button></li>
-    </ul>
-  </section>
-
-  <section class="sc s1" inert>
+  <section class="sc s1"><div class="in">
     <img class="bg" src="t-fundo.webp" alt="">
     <img class="pc sun" src="t-sol.webp" alt="" style="--r: 8deg; right: 5vw; top: 11svh; width: calc(var(--oc) * .24)">
-    <div class="pc card v" style="--r: -15deg; right: calc(50% + var(--oc) * .56); top: 25svh"><img src="t-carta-lua.webp" alt=""></div>
-    <div class="pc card" style="--r: -9deg; right: calc(50% + var(--oc) * .36); top: 19svh"><img src="t-carta-justica.webp" alt=""></div>
-    <div class="pc card" style="--r: -4deg; right: calc(50% + var(--oc) * .17); top: 16svh"><img src="t-carta-roda.webp" alt=""></div>
-    <div class="pc card" style="--r: 15deg; left: calc(50% + var(--oc) * .56); top: 41svh"><img src="t-carta-eremita.webp" alt=""></div>
-    <div class="pc card" style="--r: 9deg; left: calc(50% + var(--oc) * .36); top: 35svh"><img src="t-carta-tres-de-copas.webp" alt=""></div>
-    <div class="pc card" style="--r: 4deg; left: calc(50% + var(--oc) * .17); top: 32svh"><img src="t-carta-torre.webp" alt=""></div>
-    <div class="fr"><div><img src="t-raios.webp" alt=""></div></div>
+    <img class="pc card" src="t-lua.webp" alt="" style="--r: -15deg; right: calc(50% + var(--oc) * .56); top: 25svh">
+    <img class="pc card" src="t-justica.webp" alt="" style="--r: -9deg; right: calc(50% + var(--oc) * .36); top: 19svh">
+    <img class="pc card" src="t-roda.webp" alt="" style="--r: -4deg; right: calc(50% + var(--oc) * .17); top: 16svh">
+    <img class="pc card" src="t-eremita.webp" alt="" style="--r: 15deg; left: calc(50% + var(--oc) * .56); top: 41svh">
+    <img class="pc card" src="t-tres-de-copas.webp" alt="" style="--r: 9deg; left: calc(50% + var(--oc) * .36); top: 35svh">
+    <img class="pc card" src="t-torre.webp" alt="" style="--r: 4deg; left: calc(50% + var(--oc) * .17); top: 32svh">
+    <img class="fr" src="t-moldura.webp" alt="">
     <img class="oc" src="oc.webp" alt="">
     <div class="box"><h2>tarot</h2><p>i made this one for <a href="https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i">@canibaI</a>. she's a very important friend i met on janitor, and she's my tarot reader.</p><p>i had a really old tarot css and thought "hm, why not do something like that again?"</p><div class="act"><button data-see="tarot">see the whole page</button></div></div>
-  </section>
+  </div></section>
 
-  <section class="sc s2" inert>
+  <section class="sc s2" inert><div class="in">
     <div class="pc" style="left: var(--pad); top: 12svh; width: min(25vw, 372px)"><img src="s-perfil.webp" alt=""></div>
     <div class="pc fo" style="right: var(--pad); top: 12svh; width: 60vw"><img src="s-following.webp" alt=""></div>
     <div class="pc ft" style="right: var(--pad); top: calc(14svh + 8.7vw); width: min(41vw, 72svh)"><img src="s-fotos.webp" alt=""></div>
     <img class="oc" src="oc.webp" alt="">
-    <div class="box"><div class="who"><img src="cara.webp" alt=""><div><b>cani</b><span>@canibalis</span></div></div><h2>social</h2><p>your profile as a social media page. bots show up as posts, your friends stay on top and the photos open when you click.</p><p>it has light and dark mode. it's free, or pay what you want.</p><div class="act"><a href="https://payhip.com/b/UgVMu">get it on payhip</a><button data-see="social">see the whole page</button></div></div>
-  </section>
+    <div class="box"><div class="who"><img src="cara-p.webp" alt=""><div><b>cani</b><span>@canibalis</span></div></div><h2>social</h2><p>your profile as a social media page. bots show up as posts, your friends stay on top and the photos open when you click.</p><p>it has light and dark mode. it's free, or pay what you want.</p><div class="act"><a href="https://payhip.com/b/UgVMu">get it on payhip</a><button data-see="social">see the whole page</button></div></div>
+  </div></section>
 
-  <section class="sc s3" inert>
+  <section class="sc s3" inert><div class="in">
     <img class="bg" src="mato.webp" alt="">
     <div class="pc bo" style="left: var(--pad); top: 13svh; width: min(41vw, 84svh)"><img src="m-bots.webp" alt=""></div>
     <div class="pc ab" style="right: var(--pad); top: 13svh; width: min(25vw, 350px)"><img src="m-about.webp" alt=""></div>
     <div class="pc mp" style="right: var(--pad); top: calc(15.5svh + min(25vw, 350px) * 1.327); width: min(25vw, 350px)"><img src="m-post.webp" alt=""></div>
     <img class="oc" src="oc.webp" alt="">
     <div class="box"><h2>my profile</h2><p>this one is the css of my own profile :p</p><div class="act"><a href="https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis">see it live</a><button data-see="profile">see the whole page</button></div></div>
-  </section>
+  </div></section>
 </div>
 </div>
 
 <section class="full">
   <h2>the css, in full</h2>
   <div>
-    <figure><figcaption>tarot</figcaption><button data-see="tarot"><img src="tarot-pc.webp" alt="full page of the tarot css" loading="lazy" width="1280" height="4555"></button>
-      <div><button data-see="tarot" data-v="bot"><img src="tarot-bot.webp" alt="tarot css, bot hover" loading="lazy" width="1280" height="800"></button><button data-see="tarot" data-v="filtro"><img src="tarot-filtro.webp" alt="tarot css, filters" loading="lazy" width="1280" height="800"></button><button data-see="tarot" data-v="pick"><img src="tarot-pick.webp" alt="tarot css, pick a card" loading="lazy" width="1280" height="800"></button><button data-see="tarot" data-v="friends"><img src="tarot-friends.webp" alt="tarot css, friends" loading="lazy" width="1280" height="800"></button><button data-see="tarot" data-v="menu"><img src="tarot-menu.webp" alt="tarot css, menu" loading="lazy" width="1280" height="800"></button><button data-see="tarot" data-v="notif"><img src="tarot-notif.webp" alt="tarot css, notifications" loading="lazy" width="1280" height="800"></button></div>
+    <figure><figcaption>tarot</figcaption><button data-see="tarot"><img src="g-tarot.webp" alt="full page of the tarot css" loading="lazy" decoding="async" width="1280" height="4555"></button>
+      <div><button data-see="tarot" data-v="bot"><img src="p-tarot-bot.webp" alt="tarot css, bot hover" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="filtro"><img src="p-tarot-filtro.webp" alt="tarot css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="pick"><img src="p-tarot-pick.webp" alt="tarot css, pick a card" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="friends"><img src="p-tarot-friends.webp" alt="tarot css, friends" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="menu"><img src="p-tarot-menu.webp" alt="tarot css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="notif"><img src="p-tarot-notif.webp" alt="tarot css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button></div>
     </figure>
-    <figure><figcaption>social</figcaption><button data-see="social"><img src="social-pc.webp" alt="full page of the social css" loading="lazy" width="1280" height="2470"></button>
-      <div><button data-see="social" data-v="filtro"><img src="social-filtro.webp" alt="social css, filters" loading="lazy" width="1280" height="800"></button><button data-see="social" data-v="menu"><img src="social-menu.webp" alt="social css, menu" loading="lazy" width="1280" height="800"></button><button data-see="social" data-v="notif"><img src="social-notif.webp" alt="social css, notifications" loading="lazy" width="1280" height="800"></button><button data-see="social" data-v="escuro"><img src="social-escuro.webp" alt="social css, dark mode" loading="lazy" width="1280" height="800"></button><button data-see="social" data-v="foto"><img src="social-foto.webp" alt="social css, photo open" loading="lazy" width="1280" height="800"></button><button data-see="social" data-v="story"><img src="social-story.webp" alt="social css, story" loading="lazy" width="1280" height="800"></button></div>
+    <figure><figcaption>social</figcaption><button data-see="social"><img src="g-social.webp" alt="full page of the social css" loading="lazy" decoding="async" width="1280" height="2470"></button>
+      <div><button data-see="social" data-v="filtro"><img src="p-social-filtro.webp" alt="social css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="menu"><img src="p-social-menu.webp" alt="social css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="notif"><img src="p-social-notif.webp" alt="social css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="escuro"><img src="p-social-escuro.webp" alt="social css, dark mode" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="foto"><img src="p-social-foto.webp" alt="social css, photo open" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="story"><img src="p-social-story.webp" alt="social css, story" loading="lazy" decoding="async" width="1280" height="800"></button></div>
     </figure>
-    <figure><figcaption>my profile</figcaption><button data-see="profile"><img src="profile-pc.webp" alt="full page of the css of my profile" loading="lazy" width="1280" height="3723"></button>
-      <div><button data-see="profile" data-v="filtro"><img src="profile-filtro.webp" alt="profile css, filters" loading="lazy" width="1280" height="800"></button><button data-see="profile" data-v="menu"><img src="profile-menu.webp" alt="profile css, menu" loading="lazy" width="1280" height="800"></button><button data-see="profile" data-v="notif"><img src="profile-notif.webp" alt="profile css, notifications" loading="lazy" width="1280" height="800"></button></div>
+    <figure><figcaption>my profile</figcaption><button data-see="profile"><img src="g-profile.webp" alt="full page of the css of my profile" loading="lazy" decoding="async" width="1280" height="3723"></button>
+      <div><button data-see="profile" data-v="filtro"><img src="p-profile-filtro.webp" alt="profile css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="profile" data-v="menu"><img src="p-profile-menu.webp" alt="profile css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="profile" data-v="notif"><img src="p-profile-notif.webp" alt="profile css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button></div>
     </figure>
   </div>
 </section>
 
-<main class="end" id="about">
-  <div class="about">
-    <img src="cara.webp" alt="black, white and red portrait of a girl with long black hair">
-    <div>
-      <h2>i'm cani</h2>
-      <p class="lead">i'm latina, an artist, and i never really stopped being the weird little girl on the computer.</p>
-      <p>i graduated in systems development in 2022 and ended up hating pretty much all of it. css is the one thing that stuck. i do it as a hobby, and it's how i get to make art with what i studied.</p>
-      <p>when i'm not making themes i'm probably working, gaming or way too deep into some occult practice.</p>
-      <h3>want a css made for you?</h3>
-      <p>message me on discord and we figure it out there.</p>
-      <button class="btn" data-copy>copy @selfvulnerans</button>
-    </div>
-  </div>
-</main>
+<section class="end">
+  <h2>want a css made for you?</h2>
+  <p>message me on discord and we figure it out there.</p>
+  <button class="btn" data-copy>copy @selfvulnerans</button>
+</section>
 
 <dialog aria-label="css prints">
   <div class="top"><b></b><button data-x>close</button></div>
@@ -252,42 +250,64 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 
 <script>
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const stage = $('.stage'), sc = $$('.sc'), nav = $('.nav'), end = $('#about'), STEP = 1.5;
-const h = () => $('.pin').offsetHeight;
+const stage = $('.stage'), sc = $$('.sc'), inn = $$('.sc .in'), nav = $('.nav'), full = $('.full'), bio = $('.bio'), name = $('.name'), STEP = 1.3, HOLD = .4;
+const goes = $$('div a', nav), last = sc.map(() => -1);
+let H = 1, W = 1, top0 = 0, topF = 0, topB = 0, cur = -1, dark, over, on;
+function fit() {
+	name.style.fontSize = '100px';
+	const r = document.createRange();
+	r.selectNodeContents(name);
+	name.style.fontSize = 100 * innerWidth * .94 / r.getBoundingClientRect().width + 'px';
+}
+function size() {
+	H = $('.pin').offsetHeight;
+	top0 = stage.offsetTop;
+	topF = full.offsetTop;
+	topB = bio.offsetTop;
+	if (W !== innerWidth) {W = innerWidth; fit()}
+	draw();
+}
 function draw() {
-	const y = (scrollY - stage.offsetTop) / h();
-	let cur = 0, top = 0;
-	sc.forEach((s, i) => {
-		if (!i) return;
-		const p = Math.min(1, Math.max(0, (y - (i - 1) * STEP - .5) / (STEP - .5)));
-		s.style.setProperty('--p', p);
-		s.style.visibility = p ? 'visible' : 'hidden';
-		if (p > .5) cur = i;
+	const y = (scrollY - top0) / H, f = topF - scrollY;
+	const P = sc.map((s, i) => i ? Math.min(1, Math.max(0, (y - (i - 1) * STEP - HOLD) / (STEP - HOLD))) : 1);
+	let now = 0, top = 0;
+	P.forEach((p, i) => {
+		if (p > .5) now = i;
 		if (p > .96) top = i;
+		const show = p > 0 && !(P[i + 1] === 1) ? p : 0;
+		if (last[i] === show) return;
+		last[i] = show;
+		sc[i].style.visibility = show ? 'visible' : 'hidden';
+		if (i && show) {
+			sc[i].style.transform = `translate3d(0, ${(1 - p) * H}px, 0)`;
+			inn[i].style.transform = `translate3d(0, ${(p - 1) * H}px, 0)`;
+		}
 	});
-	sc.forEach((s, i) => s.inert = i !== cur);
-	const e = end.getBoundingClientRect().top, f = $('.full').getBoundingClientRect().top;
-	nav.classList.toggle('dark', top === 2 && f > 40);
-	nav.classList.toggle('over', f < 40);
-	const on = e < innerHeight / 2 ? 'about' : f < innerHeight / 2 ? '' : String(cur);
-	$$('div a', nav).forEach(a => a.classList.toggle('on', a.dataset.go === on));
+	if (now !== cur) {cur = now; sc.forEach((s, i) => s.inert = i !== cur)}
+	const b = f < 40 || (scrollY > H * .5 && scrollY < top0 - 2), a = top === 1 && !b, c = f < H / 2 || scrollY < topB - H / 2 ? '' : scrollY < top0 - H / 2 ? 'about' : String(cur);
+	if (a !== dark) nav.classList.toggle('dark', dark = a);
+	if (b !== over) nav.classList.toggle('over', over = b);
+	if (c !== on) {on = c; goes.forEach(g => g.classList.toggle('on', g.dataset.go === on))}
 }
 let t = 0;
 const ask = () => t || (t = requestAnimationFrame(() => {t = 0; draw()}));
 addEventListener('scroll', ask, {passive: true});
-addEventListener('resize', ask);
-draw();
+new ResizeObserver(size).observe(document.body);
+addEventListener('resize', size);
+W = 0;
+size();
+document.fonts.ready.then(fit);
 nav.onclick = e => {
 	const g = e.target.dataset.go;
 	if (g == null) return;
 	e.preventDefault();
-	scrollTo({top: g === 'about' ? end.offsetTop : stage.offsetTop + g * STEP * h(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+	scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : top0 + g * STEP * H, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 };
 $$('[data-copy]').forEach(b => {
-	const old = b.textContent;
+	const el = $('span', b) || b, old = el.textContent;
 	b.onclick = async () => {
-		try {await navigator.clipboard.writeText('selfvulnerans'); b.textContent = 'copied'} catch {b.textContent = 'selfvulnerans'}
-		setTimeout(() => b.textContent = old, 1800);
+		try {await navigator.clipboard.writeText('selfvulnerans'); el.textContent = 'copied!'} catch {el.textContent = 'selfvulnerans'}
+		setTimeout(() => el.textContent = old, 1800);
 	};
 });
 const d = $('dialog'), view = $('.view'), tabs = $('.tabs');
@@ -297,6 +317,7 @@ const PRINTS = {
 	profile: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
 };
 const pic = (t, v) => `${t}-${v}.webp`;
+const mini = (t, v) => `p-${t}-${v}.webp`;
 function show(t, v) {
 	const im = $('img', view);
 	im.src = pic(t, v);
@@ -311,7 +332,7 @@ function show(t, v) {
 $$('[data-see]').forEach(b => b.onclick = () => {
 	const t = b.dataset.see;
 	$('b', d).textContent = t === 'profile' ? 'my profile' : t;
-	tabs.innerHTML = PRINTS[t].map(([v, n]) => `<button data-p="${v}"><img src="${pic(t, v)}" alt="">${n}</button>`).join('');
+	tabs.innerHTML = PRINTS[t].map(([v, n]) => `<button data-p="${v}"><img src="${mini(t, v)}" alt="">${n}</button>`).join('');
 	$$('button', tabs).forEach(x => x.onclick = () => show(t, x.dataset.p));
 	d.showModal();
 	show(t, b.dataset.v || 'pc');
