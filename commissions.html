@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>commissions - canibalis</title>
+<style>
+@font-face {font-family: Gloock; src: url(gloock-latin-400-normal.woff2)}
+@font-face {font-family: Poppins; font-weight: 400; src: url(poppins-latin-400-normal.woff2)}
+@font-face {font-family: Poppins; font-weight: 500; src: url(poppins-latin-500-normal.woff2)}
+@font-face {font-family: Poppins; font-weight: 600; src: url(poppins-latin-600-normal.woff2)}
+:root {--bone: #e4d9d2; --ink: #0c0404; --soft: #c9bcb4; --pad: 4.5vw}
+* {box-sizing: border-box; margin: 0; padding: 0}
+html {background: var(--ink)}
+body {position: relative; background: var(--ink); color: var(--bone); font: 400 16.5px/1.7 Poppins, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden}
+body::before {content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 74svh; background: url(fundo.webp) 50% 40%/cover; -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent)}
+body {isolation: isolate}
+a, button {color: inherit; font: inherit; text-decoration: none; background: none; border: 0; cursor: pointer}
+:focus-visible {outline: 2px solid currentColor; outline-offset: 4px}
+img {display: block; max-width: 100%; height: auto}
+.nav {display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); font-weight: 500; font-size: 15px}
+.nav > a {font: 400 24px/1 Gloock, serif}
+.nav div {display: flex; gap: 30px}
+.nav div a {opacity: .7; padding: 6px 0}
+.nav div a:hover, .nav [aria-current] {opacity: 1}
+.nav button {display: none}
+h1 {padding: 9svh var(--pad) 0; font: 400 clamp(54px, 13.4vw, 250px)/.95 Gloock, serif; letter-spacing: -.045em; margin-left: -.04em}
+h2 {font: 400 clamp(34px, 4vw, 62px)/1.08 Gloock, serif; letter-spacing: -.02em; word-spacing: .06em}
+.btn {display: inline-block; padding: 13px 28px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; transition: background .15s, color .15s}
+.btn:hover {background: #a81d12; color: #fff}
+.btn.line {background: none; color: var(--bone); box-shadow: inset 0 0 0 1.5px rgba(228, 217, 210, .45)}
+.btn.line:hover {box-shadow: inset 0 0 0 1.5px var(--bone)}
+.acts {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px}
+.foot {padding: 26px var(--pad) 30px; border-top: 1px solid rgba(228, 217, 210, .14); color: #b5a9a2; font-size: 14px; text-align: center; text-wrap: balance}
+@media (max-width: 860px) {
+	:root {--pad: 20px}
+	.nav {padding: 16px 20px; flex-wrap: wrap}
+	.nav > a {font-size: 21px}
+	.nav button {display: block; padding: 8px 20px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; font-size: 14px}
+	.nav div {display: none; width: 100%; flex-direction: column; gap: 0; margin-top: 12px; padding: 10px 24px; border-radius: 22px; background: var(--bone); color: #1a0705; font-size: 18px}
+	.nav.open div {display: flex}
+	.nav div a {opacity: 1; padding: 11px 0}
+	h1 {padding-top: 5svh}
+}
+
+.top {display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6vw; align-items: end; padding: 5svh var(--pad) 10svh}
+.top p {max-width: 56ch; font-size: 18px}
+.top p + p {margin-top: 14px}
+.price {font: 400 clamp(60px, 8vw, 140px)/.9 Gloock, serif; letter-spacing: -.04em; white-space: nowrap}
+.price small {display: block; text-wrap: balance; margin-bottom: 10px; font: 500 17px/1.4 Poppins, sans-serif; letter-spacing: 0}
+.info {display: grid; grid-template-columns: min(30vw, 46svh) minmax(0, 1fr); gap: 8vw; align-items: start; padding: 0 var(--pad) 12svh 0}
+.info > img {position: sticky; top: 6svh}
+.info section + section {margin-top: 54px}
+.info h2 {font-size: clamp(30px, 3vw, 46px)}
+.info p {max-width: 62ch; margin-top: 14px; color: var(--soft)}
+@media (max-width: 860px) {
+	.top {display: block; padding: 26px 20px 60px}
+	.top p {font-size: 16.5px}
+	.price {margin-top: 44px; font-size: 24vw; white-space: normal}
+	.info {display: block; padding: 0 20px 70px}
+	.info > img {position: static; width: 58%; margin: 0 0 44px -20px}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">canibalis</a><button type="button" aria-expanded="false">menu</button><div><a href="index.html#about">about</a><a href="index.html#profile">my profile</a><a href="sillytavern.html">sillytavern</a><a href="commissions.html" aria-current=page>commissions</a><a href="recommendations.html">recommendations</a></div></nav>
+<h1>commissions</h1>
+<main>
+<div class="top">
+  <div>
+    <p>i make fully custom css profiles for janitor. i start yours from zero, so nobody else will have the same one.</p>
+    <p>i work better with visual ideas, so please send me images! it can be an image board, something you saved on pinterest or even a site you like.</p>
+    <div class="acts"><button class="btn" data-copy="eroguroism">copy @eroguroism</button><a class="btn" href="mailto:canibalis@proton.me">email me</a><a class="btn line" href="index.html#css">see my css</a></div>
+  </div>
+  <div class="price"><small>from</small>$60<small style="margin: 14px 0 0">up to $100, depending on how complex it is</small></div>
+</div>
+<div class="info">
+  <img src="morte.webp" alt="" width="822" height="1530">
+  <div>
+    <section><h2>what's included</h2><p>i do your whole page: header, menus, follow button, bot cards, bio, notifications and filters. i also redo all the html of your profile, so it won't be just the same layout with new colors. it's friendly to phones, tablets and any screen size.</p></section>
+    <section><h2>accessibility</h2><p>i want everyone to be able to use your profile, including people with low vision, people who use a screen reader and people who feel sick with too much movement. so i use colors that don't make the text disappear, a good text size and fonts that are easy to read. i also write descriptions for the images, make the buttons easy to tap on a phone and don't use anything that flashes.</p></section>
+    <section><h2>payment</h2><p>i'll tell you the price before i start, and you only pay when your css is done. i show you everything first, then you pay the full price through ko-fi or payhip and i send you the code. please don't pay before talking to me on discord or by email (canibalis@proton.me)!</p></section>
+    <section><h2>please don't copy</h2><p>don't copy the code of my profiles or of the profiles i made for other people, not even parts of it. don't resell it, repost it or say that you made it. if you commissioned me, the css is yours to use on your own profile, but not to sell or share.</p><p>please don't feed my codes to ai either. that means no pasting them into chatgpt, claude or any other ai to copy, remake or train on them.</p></section>
+  </div>
+</div>
+</main>
+<footer class="foot">© 2026 canibalis. all rights reserved. please don't copy my codes or feed them to ai.</footer>
+<script>
+const nav = document.querySelector('.nav'), menu = nav.querySelector('button');
+menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+document.querySelectorAll('[data-copy]').forEach(b => {
+	const old = b.textContent;
+	b.onclick = async () => {
+		try {await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'copied!'} catch {b.textContent = b.dataset.copy}
+		setTimeout(() => b.textContent = old, 1800);
+	};
+});
+</script>
+</body>
+</html>

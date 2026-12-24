@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sillytavern - canibalis</title>
+<style>
+@font-face {font-family: Gloock; src: url(gloock-latin-400-normal.woff2)}
+@font-face {font-family: Poppins; font-weight: 400; src: url(poppins-latin-400-normal.woff2)}
+@font-face {font-family: Poppins; font-weight: 500; src: url(poppins-latin-500-normal.woff2)}
+@font-face {font-family: Poppins; font-weight: 600; src: url(poppins-latin-600-normal.woff2)}
+:root {--bone: #e4d9d2; --ink: #0c0404; --soft: #c9bcb4; --pad: 4.5vw}
+* {box-sizing: border-box; margin: 0; padding: 0}
+html {background: var(--ink)}
+body {position: relative; background: var(--ink); color: var(--bone); font: 400 16.5px/1.7 Poppins, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden}
+body::before {content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 74svh; background: url(fundo.webp) 50% 40%/cover; -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent)}
+body {isolation: isolate}
+a, button {color: inherit; font: inherit; text-decoration: none; background: none; border: 0; cursor: pointer}
+:focus-visible {outline: 2px solid currentColor; outline-offset: 4px}
+img {display: block; max-width: 100%; height: auto}
+.nav {display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); font-weight: 500; font-size: 15px}
+.nav > a {font: 400 24px/1 Gloock, serif}
+.nav div {display: flex; gap: 30px}
+.nav div a {opacity: .7; padding: 6px 0}
+.nav div a:hover, .nav [aria-current] {opacity: 1}
+.nav button {display: none}
+h1 {padding: 9svh var(--pad) 0; font: 400 clamp(54px, 13.4vw, 250px)/.95 Gloock, serif; letter-spacing: -.045em; margin-left: -.04em}
+h2 {font: 400 clamp(34px, 4vw, 62px)/1.08 Gloock, serif; letter-spacing: -.02em; word-spacing: .06em}
+.btn {display: inline-block; padding: 13px 28px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; transition: background .15s, color .15s}
+.btn:hover {background: #a81d12; color: #fff}
+.btn.line {background: none; color: var(--bone); box-shadow: inset 0 0 0 1.5px rgba(228, 217, 210, .45)}
+.btn.line:hover {box-shadow: inset 0 0 0 1.5px var(--bone)}
+.acts {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px}
+.foot {padding: 26px var(--pad) 30px; border-top: 1px solid rgba(228, 217, 210, .14); color: #b5a9a2; font-size: 14px; text-align: center; text-wrap: balance}
+@media (max-width: 860px) {
+	:root {--pad: 20px}
+	.nav {padding: 16px 20px; flex-wrap: wrap}
+	.nav > a {font-size: 21px}
+	.nav button {display: block; padding: 8px 20px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; font-size: 14px}
+	.nav div {display: none; width: 100%; flex-direction: column; gap: 0; margin-top: 12px; padding: 10px 24px; border-radius: 22px; background: var(--bone); color: #1a0705; font-size: 18px}
+	.nav.open div {display: flex}
+	.nav div a {opacity: 1; padding: 11px 0}
+	h1 {padding-top: 5svh}
+}
+
+.item {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 7vw; align-items: center; padding: 11svh var(--pad)}
+.item + .item {border-top: 1px solid rgba(228, 217, 210, .14)}
+.item p {max-width: 54ch; margin-top: 16px; color: var(--soft)}
+.pics {position: relative; display: flex; justify-content: center; align-items: center; gap: 2vw}
+.pics img {width: 46%; border-radius: 15.5% / 7.2%}
+.pics .s {width: 52%; border-radius: 14px}
+.pics .p {border-radius: 16px; outline: 1px solid rgba(228, 217, 210, .2)}
+.item.flip > div:first-child {order: 2}
+.preset {align-items: start; padding-bottom: 14svh}
+.preset dl > div {padding: 20px 0; border-top: 1px solid rgba(228, 217, 210, .14)}
+.preset dl {margin-top: 22px}
+.preset dt {font: 400 25px/1.2 Gloock, serif}
+.preset dd {margin-top: 6px; color: var(--soft)}
+.phone {padding: 9svh 0 11svh}
+.txt {padding: 0 var(--pad)}
+.txt p {max-width: 62ch; margin-top: 16px; color: var(--soft)}
+.two {margin-top: 9svh}
+h3 {font: 400 clamp(27px, 2.6vw, 40px)/1.1 Gloock, serif; letter-spacing: -.02em; word-spacing: .08em}
+.row {display: flex; align-items: center; gap: 34px; margin-top: 44px; padding: 6px var(--pad) 22px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #6d1a13 transparent}
+.row figure {flex: 0 0 290px}
+.row figure > div {display: grid; gap: 14px}
+.row figcaption {margin-top: 14px; color: var(--soft); font-size: 15px}
+.row img {width: 100%; border-radius: 12px}
+.row [src*=ph-lock] {border-radius: 15.5% / 7.2%}
+.row [src*=call], .row [src*=date], .row [src*=match], .row [src*=story] {border-radius: 0}
+.set {align-items: flex-start}
+.set figure {flex-basis: 360px}
+@media (max-width: 860px) {
+	.phone {padding: 56px 0}
+	.row {gap: 18px; margin-top: 32px}
+	.row figure {flex-basis: 74vw}
+	.set figure {flex-basis: 82vw}
+	.item {display: block; padding: 56px 20px}
+	.pics {margin-top: 34px; gap: 12px}
+	.preset h3 {margin-top: 48px}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">canibalis</a><button type="button" aria-expanded="false">menu</button><div><a href="index.html#about">about</a><a href="index.html#profile">my profile</a><a href="sillytavern.html" aria-current=page>sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div></nav>
+<h1>sillytavern</h1>
+<main>
+<section class="phone">
+  <div class="txt">
+    <h2>phone ui</h2>
+    <p>text messages, calls, group chats, x posts, instagram, stories, a dating app and an iphone lock screen with a music player inside your chat. they can send songs, photos and voice messages too. every character gets their own profile picture and a photo bank that the bot posts from.</p>
+    <div class="acts"><a class="btn" href="https://github.com/canibalis/StPhoneStuff">github</a><button class="btn line" data-copy="https://github.com/canibalis/StPhoneStuff">copy install link</button></div>
+  </div>
+  <div class="row" tabindex="0" role="region" aria-label="phone ui screens"><figure><div><img src="ph-lock.webp" alt="iphone lock screen with notifications and a song playing" width="680" height="1474" loading="lazy" decoding="async"></div><figcaption>lock screen</figcaption></figure><figure><div><img src="ph-sms.webp" alt="text messages with a voice note and a song" width="680" height="722" loading="lazy" decoding="async"><img src="ph-group.webp" alt="group chat" width="680" height="510" loading="lazy" decoding="async"><img src="ph-block.webp" alt="blocked contact" width="680" height="251" loading="lazy" decoding="async"></div><figcaption>texts, groups and blocking</figcaption></figure><figure><div><img src="ph-ig.webp" alt="instagram profile" width="680" height="910" loading="lazy" decoding="async"></div><figcaption>instagram profile</figcaption></figure><figure><div><img src="ph-post.webp" alt="instagram post" width="680" height="1077" loading="lazy" decoding="async"></div><figcaption>posts</figcaption></figure><figure><div><img src="ph-story.webp" alt="instagram story" width="680" height="1210" loading="lazy" decoding="async"></div><figcaption>stories</figcaption></figure><figure><div><img src="ph-call.webp" alt="incoming call" width="680" height="664" loading="lazy" decoding="async"><img src="ph-x.webp" alt="x post with a photo" width="680" height="861" loading="lazy" decoding="async"></div><figcaption>calls and x posts</figcaption></figure><figure><div><img src="ph-date.webp" alt="dating app profile" width="680" height="1179" loading="lazy" decoding="async"></div><figcaption>dating app</figcaption></figure><figure><div><img src="ph-match.webp" alt="dating app match" width="680" height="1210" loading="lazy" decoding="async"></div><figcaption>matches</figcaption></figure></div>
+  <div class="txt two">
+    <h3>how you customize it</h3>
+    <p>everything is in one panel inside sillytavern. you choose who has each app, their photos, their contacts and even the icons. there's also a phone button in the chat, so you can post and text without writing the tags.</p>
+  </div>
+  <div class="row set" tabindex="0" role="region" aria-label="phone ui settings in sillytavern"><figure><div><img src="ph-person.webp" alt="panel of one person, with contacts, playlist, wallpaper and instagram" width="680" height="1274" loading="lazy" decoding="async"></div><figcaption>each person</figcaption></figure><figure><div><img src="ph-photos.webp" alt="photo bank with descriptions" width="680" height="1019" loading="lazy" decoding="async"></div><figcaption>photo bank</figcaption></figure><figure><div><img src="ph-icons.webp" alt="app icons" width="680" height="296" loading="lazy" decoding="async"><img src="ph-comp2.webp" alt="phone button, sending a text with a song" width="680" height="858" loading="lazy" decoding="async"></div><figcaption>icons and texts</figcaption></figure><figure><div><img src="ph-comp.webp" alt="phone button, making an instagram post" width="680" height="774" loading="lazy" decoding="async"></div><figcaption>posting from the chat</figcaption></figure></div>
+</section>
+<section class="item flip">
+  <div>
+    <h2>lckyones</h2>
+    <p>an extension for long rp. it remembers the scene, the outfits, how each character sees the others and the secrets nobody told you yet. it also bans the phrases that the ai keeps repeating and stops the bot from writing for your character.</p>
+    <div class="acts"><a class="btn" href="https://github.com/canibalis/LCKYONES">github</a><button class="btn line" data-copy="https://github.com/canibalis/LCKYONES">copy install link</button></div>
+  </div>
+  <div class="pics"><img class="p" src="st-scene.webp" alt="lckyones sidebar with place, outfits, relationships and secrets" width="636" height="1100"><img class="p" src="st-panel.webp" alt="lckyones settings with the scene fields" width="840" height="1290"></div>
+</section>
+<section class="item preset">
+  <div>
+    <h2>afterhours</h2>
+    <p>a preset for long, slow rp, made to be used with lckyones. the world is alive: people have their own days, things happen without you and what you do has consequences.</p>
+    <p>the character can like you or not. they have their own opinion about you, they can hold a grudge, lose interest or fall for you, and they go after what they want without waiting for you. it also tells the bot to never write for your character.</p>
+    <p>the writing stays inside the character's head, in simple words, and avoids the phrases that every ai repeats.</p>
+    <p>tested with glm, claude and kimi.</p>
+    <div class="acts"><a class="btn" href="https://raw.githubusercontent.com/canibalis/LCKYONES/main/preset/afterhours.json" download>download the preset</a></div>
+  </div>
+  <div>
+  <h3>what you can turn on</h3>
+  <dl>
+    <div><dt>mood</dt><dd>slowburn, enemies to lovers, hard to get, dark romance, angst, fluff, comedy, nsfw</dd></div>
+    <div><dt>dead dove</dt><dd>one for general use, plus gore, unhinged and mind games</dd></div>
+    <div><dt>scene</dt><dd>past or present tense, or no npcs if you want it to be just the two of you</dd></div>
+    <div><dt>length</dt><dd>short, medium or long, up to 3000 words</dd></div>
+    <div><dt>language</dt><dd>english or brazilian portuguese</dd></div>
+  </dl>
+  </div>
+</section>
+</main>
+<footer class="foot">© 2026 canibalis. all rights reserved. please don't copy my codes or feed them to ai.</footer>
+<script>
+const nav = document.querySelector('.nav'), menu = nav.querySelector('button');
+menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+document.querySelectorAll('[data-copy]').forEach(b => {
+	const old = b.textContent;
+	b.onclick = async () => {
+		try {await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'copied!'} catch {b.textContent = b.dataset.copy}
+		setTimeout(() => b.textContent = old, 1800);
+	};
+});
+</script>
+</body>
+</html>

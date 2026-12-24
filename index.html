@@ -29,6 +29,7 @@ img {display: block}
 .nav div a:hover, .nav div a.on {opacity: 1}
 .nav.dark {color: #0f1419}
 .nav.over {background: var(--ink)}
+.nav button {display: none}
 
 .stage {position: relative; height: 360svh}
 .home {position: relative; height: 100svh; overflow: hidden}
@@ -87,11 +88,18 @@ img {display: block}
 
 .full {position: relative; z-index: 2; padding: 14svh var(--pad) 16svh; background: var(--ink)}
 .full h2 {font: 400 clamp(38px, 4.6vw, 70px)/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 44px}
-.full > div {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4vw; align-items: start}
-.full figcaption {margin-bottom: 14px; font-weight: 500}
-.full figure > div {display: grid; gap: 1.2vw; margin-top: 1.2vw}
+.pick {display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px}
+.full .pick button {width: auto; padding: 10px 24px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(228, 217, 210, .35); font: 500 16px/1.3 Poppins, sans-serif; cursor: pointer; transition: background .15s, color .15s}
+.full .pick button:hover {box-shadow: inset 0 0 0 1.5px var(--bone)}
+.full .pick [aria-pressed=true] {background: var(--bone); color: #1a0705; box-shadow: none; font-weight: 600}
+.full figure {display: grid; grid-template-columns: 3fr 2fr; gap: 16px}
+.full figure[hidden], .full figcaption {display: none}
+.full figure > div {display: grid; grid-template-columns: 1fr 1fr; gap: 16px}
+.full figure > div > :first-child:nth-last-child(odd) {grid-column: span 2}
 .full button {display: block; width: 100%; cursor: zoom-in}
-.full img {width: 100%; height: auto}
+.full img {width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: 50% 0}
+.full figure > button {position: relative}
+.full figure > button img {position: absolute; inset: 0; height: 100%}
 .bio {display: flex; justify-content: center; align-items: center; gap: 48px; padding: 90px var(--pad) 100px; background: var(--ink)}
 .bio img {width: 260px; height: 260px; flex: none; border-radius: 50%; object-fit: cover}
 .bio div {max-width: 600px}
@@ -102,6 +110,9 @@ img {display: block}
 .end {position: relative; z-index: 2; display: flex; align-items: center; gap: 9vw; padding: 4svh var(--pad) 10svh 0; background: var(--ink)}
 .end img {flex: none; width: min(34vw, 40svh); height: auto}
 .end h2 {font: 400 clamp(29px, 4vw, 60px)/1.1 Gloock, serif; letter-spacing: -.02em; word-spacing: .08em; margin-bottom: 14px; text-wrap: balance}
+.acts {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px}
+.acts .btn {margin: 0}
+.foot {position: relative; z-index: 2; padding: 26px var(--pad) 30px; border-top: 1px solid rgba(228, 217, 210, .14); background: var(--ink); color: #b5a9a2; font-size: 14px; text-align: center; text-wrap: balance}
 .btn {display: inline-block; margin-top: 24px; padding: 15px 30px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; transition: background .15s, color .15s}
 .btn:hover {background: #a81d12; color: #fff}
 
@@ -126,9 +137,12 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 }
 @media (max-width: 860px) {
 	:root {--oc: min(66svh, 146vw); --pad: 20px}
-	.nav {padding: 16px 20px; font-size: 14px}
+	.nav {padding: 14px 20px; flex-wrap: wrap}
 	.nav > a {font-size: 21px}
-	.nav div {gap: 16px}
+	.nav button {display: block; padding: 8px 20px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; font-size: 14px}
+	.nav div {display: none; width: 100%; flex-direction: column; gap: 0; margin-top: 12px; padding: 10px 24px; border-radius: 22px; background: var(--bone); color: #1a0705; font-size: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5)}
+	.nav.open div {display: flex}
+	.nav div a {opacity: 1; padding: 11px 0}
 	.oc {bottom: 12svh}
 	.s0 .oc {bottom: 148px}
 	.stain {--b: 148px; mix-blend-mode: normal}
@@ -153,13 +167,18 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.s3 .bo {left: 14px !important; top: 9svh !important; width: 150vw !important}
 	.full {padding: 64px 0 70px}
 	.full h2 {margin: 0 20px 28px}
-	.full > div {display: block; padding: 0 20px}
-	.full figure + figure {margin-top: 56px}
-	.full figure > div {grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px}
+	.pick {flex-wrap: nowrap; gap: 8px; margin-bottom: 20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none}
+	.full .pick button {flex: none; padding: 9px 20px; font-size: 15px}
+	.full figure {display: block; padding: 0 20px}
+	.full figure[hidden] {display: none}
+	.full figure > div {grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px}
+	.full figure > div > :first-child:nth-last-child(odd) {grid-column: auto}
+	.full figure > button img {position: static; height: auto; aspect-ratio: 4/5}
 	.tabs {gap: 10px; padding-bottom: 14px}
 	.tabs button {flex-basis: 98px; font-size: 12px}
 	.view.big img {width: 1100px; max-width: none}
 	.end {display: block; padding: 0 20px 12svh; text-align: center}
+	.acts {justify-content: center}
 	.end img {width: 58%; margin: 0 0 36px -20px}
 	.bio {display: grid; grid-template-columns: auto 1fr; gap: 0 20px; padding: 44px 24px 60px}
 	.bio > div {display: contents}
@@ -172,7 +191,8 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 <body>
 <nav class="nav">
   <a href="#home" data-go="home">canibalis</a>
-  <div><a href="#about" data-go="about">about</a><a href="#profile" data-go="2">my profile</a></div>
+  <button type="button" aria-expanded="false">menu</button>
+  <div><a href="#about" data-go="about">about</a><a href="#profile" data-go="2">my profile</a><a href="sillytavern.html">sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div>
 </nav>
 
 <header class="home s0"><div class="in">
@@ -192,8 +212,8 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 <section class="bio" id="about">
   <img src="cara-p.webp?v=3" alt="my icon, a black, white and red portrait of a girl with long black hair">
   <div>
-    <h2>i'm cani</h2>
-    <p>i'm latina, an artist, and i never really stopped being the weird little girl on the computer.</p>
+    <h2>the css witch</h2>
+    <p>i'm cani, latina, an artist, and i never really stopped being the weird little girl on the computer.</p>
     <p>i graduated in systems development in 2022 and ended up hating pretty much all of it. css is the one thing that stuck. i do it as a hobby, and it's how i get to make art with what i studied.</p>
     <p>when i'm not making css i'm probably working, gaming or way too deep into some occult practice.</p>
     <p>here you'll find commissions and free templates made by <span class="me">me</span> :)</p>
@@ -234,8 +254,9 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 </div>
 </div>
 
-<section class="full">
+<section class="full" id="css">
   <h2>the css, in full</h2>
+  <div class="pick"></div>
   <div>
     <figure><figcaption>tarot</figcaption><button data-see="tarot"><img src="g-tarot.webp" alt="full page of the tarot css" loading="lazy" decoding="async" width="1280" height="4555"></button>
       <div><button data-see="tarot" data-v="bot"><img src="p-tarot-bot.webp" alt="tarot css, bot hover" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="filtro"><img src="p-tarot-filtro.webp" alt="tarot css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="pick"><img src="p-tarot-pick.webp" alt="tarot css, pick a card" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="friends"><img src="p-tarot-friends.webp" alt="tarot css, friends" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="menu"><img src="p-tarot-menu.webp" alt="tarot css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="notif"><img src="p-tarot-notif.webp" alt="tarot css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button></div>
@@ -249,14 +270,15 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
   </div>
 </section>
 
-<section class="end">
+<section class="end" id="commissions">
   <img src="morte.webp" alt="" loading="lazy" decoding="async" width="822" height="1530">
   <div>
     <h2>want a css made for you?</h2>
-    <p>message me on discord and we figure it out there.</p>
-    <button class="btn" data-copy>copy @eroguroism</button>
+    <p>message me on discord or by email and we figure it out there.</p>
+    <div class="acts"><button class="btn" data-copy>copy @eroguroism</button><a class="btn" href="mailto:canibalis@proton.me">email me</a><a class="btn" href="commissions.html">prices and info</a></div>
   </div>
 </section>
+<footer class="foot">© 2026 canibalis. all rights reserved. please don't copy my codes or feed them to ai.</footer>
 
 <dialog aria-label="css prints">
   <div class="top"><b></b><button data-x>close</button></div>
@@ -315,12 +337,19 @@ addEventListener('resize', size);
 W = 0;
 size();
 document.fonts.ready.then(fit);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, menu = $('button', nav);
+const to = (g, how) => scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : top0 + g * STEP * H, behavior: how});
+const flip = v => menu.setAttribute('aria-expanded', nav.classList.toggle('open', v));
+menu.onclick = () => flip();
 nav.onclick = e => {
 	const g = e.target.dataset.go;
 	if (g == null) return;
 	e.preventDefault();
-	scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : top0 + g * STEP * H, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+	flip(false);
+	to(g, calm ? 'auto' : 'smooth');
 };
+const from = {'#about': 'about', '#profile': 2}[location.hash];
+if (from) addEventListener('load', () => {size(); to(from, 'auto')});
 $$('[data-copy]').forEach(b => {
 	const el = $('span', b) || b, old = el.textContent;
 	b.onclick = async () => {
@@ -328,6 +357,11 @@ $$('[data-copy]').forEach(b => {
 		setTimeout(() => el.textContent = old, 1800);
 	};
 });
+const figs = $$('figure', full), pick = $('.pick');
+pick.innerHTML = figs.map(f => `<button>${$('figcaption', f).textContent}</button>`).join('');
+const swap = i => figs.forEach((f, j) => {f.hidden = i !== j; pick.children[j].setAttribute('aria-pressed', i === j)});
+[...pick.children].forEach((b, i) => b.onclick = () => swap(i));
+swap(0);
 const d = $('dialog'), view = $('.view'), tabs = $('.tabs');
 const PRINTS = {
 	tarot: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["pick", "pick a card"], ["friends", "friends"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]],
