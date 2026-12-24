@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sillytavern - canibalis</title>
+<title>sillytavern resources - canibalis</title>
 <style>
 @font-face {font-family: Gloock; src: url(gloock-latin-400-normal.woff2)}
 @font-face {font-family: Poppins; font-weight: 400; src: url(poppins-latin-400-normal.woff2)}
@@ -56,6 +56,8 @@ h2 {font: 400 clamp(34px, 4vw, 62px)/1.08 Gloock, serif; letter-spacing: -.02em;
 .preset dl {margin-top: 22px}
 .preset dt {font: 400 25px/1.2 Gloock, serif}
 .preset dd {margin-top: 6px; color: var(--soft)}
+h1 {max-width: 9ch; font-size: clamp(54px, 11vw, 215px); line-height: .88}
+.lead {max-width: 56ch; padding: 5svh var(--pad) 0; font-size: 18px}
 .phone {padding: 9svh 0 11svh}
 .txt {padding: 0 var(--pad)}
 .txt p {max-width: 62ch; margin-top: 16px; color: var(--soft)}
@@ -71,6 +73,7 @@ h3 {font: 400 clamp(27px, 2.6vw, 40px)/1.1 Gloock, serif; letter-spacing: -.02em
 .set {align-items: flex-start}
 .set figure {flex-basis: 360px}
 @media (max-width: 860px) {
+	.lead {padding-top: 26px; font-size: 16.5px}
 	.phone {padding: 56px 0}
 	.row {gap: 18px; margin-top: 32px}
 	.row figure {flex-basis: 74vw}
@@ -83,13 +86,16 @@ h3 {font: 400 clamp(27px, 2.6vw, 40px)/1.1 Gloock, serif; letter-spacing: -.02em
 </head>
 <body>
 <nav class="nav"><a href="index.html">canibalis</a><button type="button" aria-expanded="false">menu</button><div><a href="index.html#about">about</a><a href="index.html#profile">my profile</a><a href="sillytavern.html" aria-current=page>sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div></nav>
-<h1>sillytavern</h1>
+<h1>sillytavern resources</h1>
 <main>
+<p class="lead">extensions and a preset for sillytavern, all free. they make the rp feel more alive and help the bot to remember things and write better.</p>
 <section class="phone">
   <div class="txt">
     <h2>phone ui</h2>
-    <p>text messages, calls, group chats, x posts, instagram, stories, a dating app and an iphone lock screen with a music player inside your chat. they can send songs, photos and voice messages too. every character gets their own profile picture and a photo bank that the bot posts from.</p>
-    <div class="acts"><a class="btn" href="https://github.com/canibalis/StPhoneStuff">github</a><button class="btn line" data-copy="https://github.com/canibalis/StPhoneStuff">copy install link</button></div>
+    <p>an extension for modern rps with a living world. the characters have a life on their phone: they text you, call you, post things and react to what happens in the story.</p>
+    <p>it shows all of that as real screens inside your chat: texts, calls, group chats, x posts, instagram, stories, a dating app and a lock screen with a music player. the bot uses them on its own when it makes sense in the story, and you can use them too.</p>
+    <p>every character has their own profile picture, contacts, playlist and a photo bank that the bot posts from, so they always post their own photos.</p>
+    <div class="acts"><a class="btn" href="https://github.com/canibalis/stPhoneUI">github</a><button class="btn line" data-copy="https://github.com/canibalis/stPhoneUI">copy install link</button></div>
   </div>
   <div class="row" tabindex="0" role="region" aria-label="phone ui screens"><figure><div><img src="ph-lock.webp" alt="iphone lock screen with notifications and a song playing" width="680" height="1474" loading="lazy" decoding="async"></div><figcaption>lock screen</figcaption></figure><figure><div><img src="ph-sms.webp" alt="text messages with a voice note and a song" width="680" height="722" loading="lazy" decoding="async"><img src="ph-group.webp" alt="group chat" width="680" height="510" loading="lazy" decoding="async"><img src="ph-block.webp" alt="blocked contact" width="680" height="251" loading="lazy" decoding="async"></div><figcaption>texts, groups and blocking</figcaption></figure><figure><div><img src="ph-ig.webp" alt="instagram profile" width="680" height="910" loading="lazy" decoding="async"></div><figcaption>instagram profile</figcaption></figure><figure><div><img src="ph-post.webp" alt="instagram post" width="680" height="1077" loading="lazy" decoding="async"></div><figcaption>posts</figcaption></figure><figure><div><img src="ph-story.webp" alt="instagram story" width="680" height="1210" loading="lazy" decoding="async"></div><figcaption>stories</figcaption></figure><figure><div><img src="ph-call.webp" alt="incoming call" width="680" height="664" loading="lazy" decoding="async"><img src="ph-x.webp" alt="x post with a photo" width="680" height="861" loading="lazy" decoding="async"></div><figcaption>calls and x posts</figcaption></figure><figure><div><img src="ph-date.webp" alt="dating app profile" width="680" height="1179" loading="lazy" decoding="async"></div><figcaption>dating app</figcaption></figure><figure><div><img src="ph-match.webp" alt="dating app match" width="680" height="1210" loading="lazy" decoding="async"></div><figcaption>matches</figcaption></figure></div>
   <div class="txt two">
@@ -101,7 +107,9 @@ h3 {font: 400 clamp(27px, 2.6vw, 40px)/1.1 Gloock, serif; letter-spacing: -.02em
 <section class="item flip">
   <div>
     <h2>lckyones</h2>
-    <p>an extension for long rp. it remembers the scene, the outfits, how each character sees the others and the secrets nobody told you yet. it also bans the phrases that the ai keeps repeating and stops the bot from writing for your character.</p>
+    <p>an extension for long rps, for when the bot starts to forget things. it keeps track of where you are, what time it is, who is there, what everyone is wearing and how each character sees the others.</p>
+    <p>it also keeps secrets about the world and the npcs, with clues that show up along the story. and if you want something unexpected, you can roll a twist for the next reply.</p>
+    <p>besides that, it bans the phrases that the ai keeps repeating and cuts the reply when the bot starts writing for your character. you can edit everything in one screen.</p>
     <div class="acts"><a class="btn" href="https://github.com/canibalis/LCKYONES">github</a><button class="btn line" data-copy="https://github.com/canibalis/LCKYONES">copy install link</button></div>
   </div>
   <div class="pics"><img class="p" src="st-scene.webp" alt="lckyones sidebar with place, outfits, relationships and secrets" width="636" height="1100"><img class="p" src="st-panel.webp" alt="lckyones settings with the scene fields" width="840" height="1290"></div>
