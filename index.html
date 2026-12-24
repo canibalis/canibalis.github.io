@@ -193,7 +193,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 <nav class="nav">
   <a href="#home" data-go="home">canibalis</a>
   <button type="button" aria-expanded="false">menu</button>
-  <div><a href="#about" data-go="about">about</a><a href="#profile" data-go="2">my profile</a><a href="sillytavern.html">sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div>
+  <div><a href="#about" data-go="about">about</a><a href="#css" data-go="css">my css</a><a href="sillytavern.html">sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div>
 </nav>
 
 <header class="home s0"><div class="in">
@@ -325,7 +325,7 @@ function draw() {
 		}
 	});
 	if (now !== cur) {cur = now; sc.forEach((s, i) => s.inert = i !== cur)}
-	const b = f < 40 || (scrollY > H * .5 && scrollY < top0 - 2), a = top === 1 && !b, c = f < H / 2 || scrollY < topB - H / 2 ? '' : scrollY < top0 - H / 2 ? 'about' : String(cur);
+	const b = f < 40 || (scrollY > H * .5 && scrollY < top0 - 2), a = top === 1 && !b, c = f < H / 2 && $('.end').offsetTop - scrollY > H / 2 ? 'css' : f < H / 2 || scrollY < topB - H / 2 ? '' : scrollY < top0 - H / 2 ? 'about' : String(cur);
 	if (a !== dark) nav.classList.toggle('dark', dark = a);
 	if (b !== over) nav.classList.toggle('over', over = b);
 	if (c !== on) {on = c; goes.forEach(g => g.classList.toggle('on', g.dataset.go === on))}
@@ -339,7 +339,7 @@ W = 0;
 size();
 document.fonts.ready.then(fit);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, menu = $('button', nav);
-const to = (g, how) => scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : top0 + g * STEP * H, behavior: how});
+const to = (g, how) => scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : g === 'css' ? topF + (W < 861 ? -30 : 10) : top0 + g * STEP * H, behavior: how});
 const flip = v => menu.setAttribute('aria-expanded', nav.classList.toggle('open', v));
 menu.onclick = () => flip();
 nav.onclick = e => {
@@ -349,7 +349,7 @@ nav.onclick = e => {
 	flip(false);
 	to(g, calm ? 'auto' : 'smooth');
 };
-const from = {'#about': 'about', '#profile': 2}[location.hash];
+const from = {'#about': 'about', '#css': 'css'}[location.hash];
 if (from) addEventListener('load', () => {size(); to(from, 'auto')});
 $$('[data-copy]').forEach(b => {
 	const el = $('span', b) || b, old = el.textContent;
