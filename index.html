@@ -178,9 +178,11 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.tabs {gap: 10px; padding-bottom: 14px}
 	.tabs button {flex-basis: 98px; font-size: 12px}
 	.view.big img {width: 1100px; max-width: none}
-	.end {display: block; padding: 0 20px 12svh; text-align: center}
+	.end {justify-content: center; align-items: flex-end; min-height: max(780px, 92svh); padding: 40px 20px 60px; text-align: center}
+	.end::before {content: ""; position: absolute; inset: 4svh 0; background: linear-gradient(#7d140c 42%, #2a0a07 58%); -webkit-mask: url(morte.webp) 0 50% / contain no-repeat; mask: url(morte.webp) 0 50% / contain no-repeat}
+	.end > div {position: relative}
 	.acts {justify-content: center}
-	.end img {width: 58%; margin: 0 0 36px -20px}
+	.end img {display: none}
 	.bio {display: grid; grid-template-columns: auto 1fr; gap: 0 20px; padding: 44px 24px 60px}
 	.bio > div {display: contents}
 	.bio img {width: 124px; height: 124px; margin-bottom: 24px}

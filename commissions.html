@@ -58,7 +58,10 @@ h2 {font: 400 clamp(34px, 4vw, 62px)/1.08 Gloock, serif; letter-spacing: -.02em;
 	.top p {font-size: 16.5px}
 	.price {margin-top: 44px; font-size: 24vw; white-space: normal}
 	.info {display: block; padding: 0 20px 70px}
-	.info > img {position: static; width: 58%; margin: 0 0 44px -20px}
+	.info > img {display: none}
+	.info::before {content: ""; display: block; position: sticky; top: 14svh; width: min(100vw, 41svh); aspect-ratio: 822/1530; margin: 0 0 max(-186.2vw, -76.4svh) -20px; background: #3a0b07; -webkit-mask: url(morte.webp) 0 50% / contain no-repeat; mask: url(morte.webp) 0 50% / contain no-repeat}
+	.info > div {position: relative; padding-top: 6svh}
+	.info p {color: var(--bone)}
 }
 </style>
 </head>
