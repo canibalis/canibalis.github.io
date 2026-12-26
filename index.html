@@ -134,16 +134,17 @@ img {display: block}
 
 dialog {width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: linear-gradient(rgba(12, 4, 4, .45), rgba(12, 4, 4, .45)), url(fundo.webp) 50% 50% / cover #1a0504; color: var(--bone); overflow: auto}
 dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(0, 1fr)}
-.pop {position: relative; width: min(1080px, 100vw - 240px); margin: 24px 0; padding: 18px 18px 28px; border-radius: 34px; background: #120403; box-shadow: 0 0 0 1.5px rgba(228, 217, 210, .2), 0 30px 80px rgba(0, 0, 0, .7)}
+.pop {position: relative; width: min(1080px, 100vw - 240px, 124dvh); margin: 24px 0; padding: 18px 18px 28px; border-radius: 34px; background: #120403; box-shadow: 0 0 0 1.5px rgba(228, 217, 210, .2), 0 30px 80px rgba(0, 0, 0, .7)}
 [data-x] {position: absolute; z-index: 2; left: calc(100% + 18px); top: 0; padding: 9px 20px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; font-size: 14px; transition: background .15s, color .15s}
 [data-x]:hover {background: #a81d12; color: #fff}
-.view {height: min(500px, 42dvh); overflow: auto; overscroll-behavior: contain; border-radius: 22px; background: #070202; scrollbar-width: thin; scrollbar-color: #7d140c transparent}
+.view {aspect-ratio: 1280/800; overflow: auto; overscroll-behavior: contain; border-radius: 22px; background: #070202; scrollbar-width: thin; scrollbar-color: #7d140c transparent}
 .view img {width: 100%; height: auto}
 .view.phone img {width: min(100%, 400px); margin: 0 auto}
 .view.ref {display: grid; overflow: hidden}
 .view.ref img {width: 100%; height: 100%; min-height: 0; object-fit: contain}
 .info {display: flex; justify-content: space-between; gap: 50px; margin: 24px 14px 0}
 .info > div {min-width: 0}
+.info .rf {flex: none}
 .info h3 {font: 400 46px/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 8px}
 .info p {max-width: 560px}
 .info .for a {font-weight: 600; text-decoration: underline; text-underline-offset: 3px}
@@ -209,8 +210,9 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 	dialog[open] {place-items: start stretch}
 	.pop {width: auto; margin: 0; min-height: 100dvh; padding: 10px 10px 30px; border-radius: 0; box-shadow: none}
 	[data-x] {position: fixed; left: auto; right: 20px; top: 20px; box-shadow: 0 6px 18px #000}
-	.view {height: 46dvh; border-radius: 18px}
-	.view:not(.phone, .ref) img {width: 190%; max-width: none}
+	.view {border-radius: 18px}
+	.view.whole {aspect-ratio: 1}
+	.view.phone, .view.ref {aspect-ratio: 4/5}
 	.info {display: block; margin: 22px 10px 0}
 	.info h3 {font-size: 38px}
 	.tabs {display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px}
@@ -415,13 +417,13 @@ const d = $('dialog'), view = $('.view'), tabs = $('.tabs'), refs = $('.refs');
 const WORKS = {
 	gothic: {
 		name: 'black gothic', who: '@loviyn', url: 'https://janitorai.com/profiles/8ccc3f84-b4f3-4ac9-a54a-27f4bc4f74c1_profile-of-loviyn', live: 'see it live',
-		say: "<p>The idea was a <b>gothic profile, all in black and white</b>, with lace, silver frames, crosses and old wallpaper. The red came later. I had more creative freedom with this one, so I brought it in to match her OC, in the flowers around her and in little touches all over the page.</p><p>Most of it was built with <b>cutouts and layers</b>. We played a lot with the images, so she lies on top of the flowers, leans out of her own frame and gets a crooked white outline, as if someone had cut her out by hand.</p>",
+		say: "<p>For this one I went for a <b>gothic aesthetic in black and white</b>. I had more creative freedom, so I added the red to match her OC.</p><p>I also played a lot with <b>images and overlapping</b>, layering lace, old frames and flowers like a collage. It was so fun to make!</p>",
 		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 3
 	},
 	tarot: {
 		name: 'tarot', who: '@canibaI', url: 'https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i', live: 'see it live',
-		say: 'i already had a really old tarot css lying around, so i thought "hm, why not do something like that again?" and ended up making this one for her.',
-		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["pick", "pick a card"], ["friends", "friends"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
+		say: "<p>She loves red, so I took <b>real tarot cards</b> and put everything in red, black and old paper. Each card around her picture opens a different part of the profile.</p><p>Her favorite bots and her friends are <b>hidden behind the cards</b> too, so you have to pick one to see who's there. I think it's the cutest part!</p>",
+		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["pick", "pick a card"], ["friends", "friends"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 6
 	},
 	social: {
 		name: 'social', url: 'https://payhip.com/b/UgVMu', live: 'get it on payhip',
@@ -437,9 +439,7 @@ function show(b, src, alt, kind) {
 	im.src = src;
 	im.alt = alt;
 	view.className = 'view ' + kind;
-	const mid = () => view.scrollTo((view.scrollWidth - view.clientWidth) / 2, 0);
-	mid();
-	im.onload = mid;
+	view.scrollTop = 0;
 	$$('.tabs button, .refs button', d).forEach(x => x.setAttribute('aria-pressed', x === b));
 }
 $$('[data-see]').forEach(b => b.onclick = () => {
@@ -452,7 +452,7 @@ $$('[data-see]').forEach(b => b.onclick = () => {
 	tabs.innerHTML = w.prints.map(([v, n]) => `<button><img src="p-${t}-${v}.webp" alt="">${n}</button>`).join('');
 	refs.innerHTML = Array.from({length: w.refs || 0}, (_, i) => `<button><img src="ref-${t}-${i + 1}.webp" alt="reference ${i + 1}"></button>`).join('');
 	$('.rf', d).hidden = !w.refs;
-	$$('button', tabs).forEach((x, i) => x.onclick = () => show(x, `${t}-${w.prints[i][0]}.webp?v=3`, `${w.name} css, ${w.prints[i][1]}`, w.prints[i][0] === 'cel' ? 'phone' : ''));
+	$$('button', tabs).forEach((x, i) => x.onclick = () => show(x, `${t}-${w.prints[i][0]}.webp?v=3`, `${w.name} css, ${w.prints[i][1]}`, {cel: 'phone', pc: 'whole'}[w.prints[i][0]] || ''));
 	$$('button', refs).forEach((x, i) => x.onclick = () => {
 		show(x, `ref-${t}-${i + 1}.webp`, `reference ${i + 1} of the ${w.name} css`, 'ref');
 		view.scrollIntoView({block: 'nearest'});
