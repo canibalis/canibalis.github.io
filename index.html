@@ -137,7 +137,7 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 .pop {position: relative; width: min(1080px, 100vw - 240px); margin: 24px 0; padding: 18px 18px 28px; border-radius: 34px; background: #120403; box-shadow: 0 0 0 1.5px rgba(228, 217, 210, .2), 0 30px 80px rgba(0, 0, 0, .7)}
 [data-x] {position: absolute; z-index: 2; left: calc(100% + 18px); top: 0; padding: 9px 20px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; font-size: 14px; transition: background .15s, color .15s}
 [data-x]:hover {background: #a81d12; color: #fff}
-.view {height: min(500px, 46dvh); overflow: auto; overscroll-behavior: contain; border-radius: 22px; background: #070202; scrollbar-width: thin; scrollbar-color: #7d140c transparent}
+.view {height: min(500px, 42dvh); overflow: auto; overscroll-behavior: contain; border-radius: 22px; background: #070202; scrollbar-width: thin; scrollbar-color: #7d140c transparent}
 .view img {width: 100%; height: auto}
 .view.phone img {width: min(100%, 400px); margin: 0 auto}
 .view.ref {display: grid; overflow: hidden}
@@ -147,15 +147,17 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 .info h3 {font: 400 46px/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 8px}
 .info p {max-width: 560px}
 .info .for a {font-weight: 600; text-decoration: underline; text-underline-offset: 3px}
-.info .say {margin-top: 8px}
+.info .say {margin-top: 10px}
+.info .say p + p {margin-top: 10px}
+.info .say b {font-weight: 600}
 .info .btn {margin-top: 16px; padding: 11px 24px; font-size: 15px}
 .info h4 {font: 400 26px/1 Gloock, serif; margin: 8px 0 14px}
 .tabs, .refs {display: flex; flex-wrap: wrap; gap: 10px}
 .tabs {margin-top: 20px}
-.refs {display: grid; grid-template-columns: repeat(4, 84px)}
+.refs {display: grid; grid-template-columns: repeat(3, 112px)}
 .tabs button {width: 88px; font-size: 12px; line-height: 1.3; opacity: .75}
 .tabs img {width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 6px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(228, 217, 210, .3)}
-.refs img {width: 100%; height: 100px; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px rgba(228, 217, 210, .3)}
+.refs img {width: 100%; height: 190px; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px rgba(228, 217, 210, .3)}
 .tabs button:hover, .tabs [aria-pressed=true] {opacity: 1}
 .pop [aria-pressed=true] img, .refs button:hover img {box-shadow: 0 0 0 2.5px var(--bone)}
 
@@ -214,8 +216,8 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 	.tabs {display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px}
 	.tabs button {width: auto; font-size: 11.5px}
 	.info h4 {margin: 28px 0 12px}
-	.refs {grid-template-columns: repeat(4, 1fr); gap: 8px}
-	.refs img {height: 104px}
+	.refs {grid-template-columns: repeat(3, 1fr); gap: 8px}
+	.refs img {height: 42vw}
 	.end {justify-content: center; align-items: flex-end; min-height: max(780px, 92svh); padding: 40px 20px 60px; text-align: center}
 	.end::before {content: ""; position: absolute; inset: 4svh 0; background: linear-gradient(#7d140c 42%, #2a0a07 58%); -webkit-mask: url(morte.webp) 0 50% / contain no-repeat; mask: url(morte.webp) 0 50% / contain no-repeat}
 	.end > div {position: relative}
@@ -325,7 +327,7 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
     <button data-x>close</button>
     <div class="view" tabindex="0"><img alt=""></div>
     <div class="info">
-      <div><h3 id="dn"></h3><p class="for"></p><p class="say"></p><a class="btn" href="#"></a><div class="tabs"></div></div>
+      <div><h3 id="dn"></h3><p class="for"></p><div class="say"></div><a class="btn" href="#"></a><div class="tabs"></div></div>
       <div class="rf"><h4>references</h4><div class="refs"></div></div>
     </div>
   </div>
@@ -413,8 +415,8 @@ const d = $('dialog'), view = $('.view'), tabs = $('.tabs'), refs = $('.refs');
 const WORKS = {
 	gothic: {
 		name: 'black gothic', who: '@loviyn', url: 'https://janitorai.com/profiles/8ccc3f84-b4f3-4ac9-a54a-27f4bc4f74c1_profile-of-loviyn', live: 'see it live',
-		say: "we only had one thing in mind, a gothic profile in black and white. i added the red to match her oc, since i had more creative freedom with this one. we also played around a lot with the images, layering them on top of each other.",
-		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 8
+		say: "<p>The idea was a <b>gothic profile, all in black and white</b>, with lace, silver frames, crosses and old wallpaper. The red came later. I had more creative freedom with this one, so I brought it in to match her OC, in the flowers around her and in little touches all over the page.</p><p>Most of it was built with <b>cutouts and layers</b>. We played a lot with the images, so she lies on top of the flowers, leans out of her own frame and gets a crooked white outline, as if someone had cut her out by hand.</p>",
+		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 3
 	},
 	tarot: {
 		name: 'tarot', who: '@canibaI', url: 'https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i', live: 'see it live',
@@ -444,15 +446,15 @@ $$('[data-see]').forEach(b => b.onclick = () => {
 	const t = b.dataset.see, w = WORKS[t], go = $('.info .btn', d);
 	$('h3', d).textContent = w.name;
 	$('.for', d).innerHTML = w.who ? `for <a href="${w.url}">${w.who}</a>` : '';
-	$('.say', d).textContent = w.say || '';
+	$('.say', d).innerHTML = w.say || '';
 	go.href = w.url;
 	go.textContent = w.live;
 	tabs.innerHTML = w.prints.map(([v, n]) => `<button><img src="p-${t}-${v}.webp" alt="">${n}</button>`).join('');
-	refs.innerHTML = Array.from({length: w.refs || 0}, (_, i) => `<button><img src="r-${t}-${i + 1}.webp" alt="reference ${i + 1}"></button>`).join('');
+	refs.innerHTML = Array.from({length: w.refs || 0}, (_, i) => `<button><img src="ref-${t}-${i + 1}.webp" alt="reference ${i + 1}"></button>`).join('');
 	$('.rf', d).hidden = !w.refs;
 	$$('button', tabs).forEach((x, i) => x.onclick = () => show(x, `${t}-${w.prints[i][0]}.webp?v=3`, `${w.name} css, ${w.prints[i][1]}`, w.prints[i][0] === 'cel' ? 'phone' : ''));
 	$$('button', refs).forEach((x, i) => x.onclick = () => {
-		show(x, `r-${t}-${i + 1}.webp`, `reference ${i + 1} of the ${w.name} css`, 'ref');
+		show(x, `ref-${t}-${i + 1}.webp`, `reference ${i + 1} of the ${w.name} css`, 'ref');
 		view.scrollIntoView({block: 'nearest'});
 	});
 	d.showModal();
