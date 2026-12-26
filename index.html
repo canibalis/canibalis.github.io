@@ -16,6 +16,8 @@
 @font-face {font-family: Cinzel; font-weight: 700; src: url(cinzel-latin-700-normal.woff2)}
 @font-face {font-family: "DM Sans"; font-weight: 400; src: url(dm-sans-latin-400-normal.woff2)}
 @font-face {font-family: "DM Sans"; font-weight: 700; src: url(dm-sans-latin-700-normal.woff2)}
+@font-face {font-family: "Petit Formal Script"; src: url(petit-formal-script-latin-400-normal.woff2)}
+@font-face {font-family: Cardo; src: url(cardo-latin-400-normal.woff2)}
 :root {--bone: #e4d9d2; --blood: #7d140c; --ink: #0c0404; --oc: min(86svh, 62vw); --pad: 4.5vw}
 * {box-sizing: border-box; margin: 0; padding: 0}
 html {background: var(--ink)}
@@ -80,28 +82,40 @@ img {display: block}
 .s2 .act > *:hover {background: #34414c}
 .s2 .act > *:first-child:hover {background: #0e5f99}
 
-.s3 {background: #0a0000; color: #dde1e4; font-family: "DM Sans", sans-serif}
-.s3 .pc img {width: 100%; border-radius: 20px}
-.s3 .box {padding: 26px 28px 28px; border-radius: 20px; background: rgba(28, 6, 6, .95); box-shadow: inset 0 0 0 1px rgba(221, 225, 228, .12)}
-.s3 h2 {font: 400 64px/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 10px}
-.s3 .act > * {padding: 11px 22px; border-radius: 99px; font-weight: 700; font-size: 15px; box-shadow: inset 0 0 0 1px rgba(221, 225, 228, .4)}
-.s3 .act > *:first-child {background: #dde1e4; color: #0f0000}
-.s3 .act > *:hover {background: #8c1a12; color: #fff}
+.s3 {background: #080808; color: #f1eee8; font-family: Cardo, serif}
+.s3 .in > img {position: absolute}
+.s3 .in > .gate {left: 0; top: 0; width: 62vw; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: .2; transform: scaleX(-1)}
+.s3 .fb {z-index: 2; left: 50%; bottom: calc(var(--oc) * .06); width: calc(var(--oc) * 1.36); transform: translateX(-47%)}
+.s3 .mir {z-index: 2; right: var(--pad); top: 14svh; width: auto; height: min(66svh, 38vw)}
+.s3 .line {z-index: 3; left: 50%; bottom: -1px; height: calc(var(--oc) * 1.051); transform: translateX(-50%)}
+.s3 .ff {z-index: 5; left: 50%; bottom: calc(var(--oc) * -.1); width: calc(var(--oc) * .66); transform: translateX(-2%) rotate(14deg)}
+.s3 .ff + .ff {transform: translateX(-98%) scaleX(-1) rotate(14deg)}
+.s3 .box {padding: 30px 32px 32px; background: #070606}
+.s3 .box::before {content: ""; position: absolute; inset: -15px; background: #eeece6; clip-path: polygon(2.05% 12.77%, 5.75% 4.96%, 6.40% 2.38%, 10.20% 2.57%, 16.01% 1.49%, 22.06% 2.26%, 27.49% 2.10%, 32.85% 2.31%, 39.04% 1.82%, 44.44% 2.26%, 49.71% 1.51%, 50.38% 1.51%, 55.27% 1.58%, 61.55% 1.68%, 66.91% 2.60%, 73.55% 2.90%, 78.70% 3.43%, 84.98% 3.25%, 90.69% 4.16%, 93.80% 3.25%, 95.33% 5.88%, 98.41% 9.05%, 97.68% 11.07%, 97.33% 19.99%, 98.37% 27.81%, 98.85% 36.84%, 98.61% 44.87%, 98.78% 49.28%, 98.65% 53.18%, 97.60% 61.33%, 98.01% 69.85%, 97.78% 77.67%, 97.92% 85.47%, 97.86% 91.23%, 96.55% 92.74%, 93.69% 97.72%, 92.10% 97.68%, 86.90% 98.34%, 80.12% 97.99%, 75.10% 97.57%, 68.80% 98.50%, 62.99% 98.19%, 58.18% 97.18%, 51.78% 97.45%, 50.10% 98.99%, 46.95% 97.14%, 40.20% 98.34%, 35.27% 98.09%, 28.65% 97.99%, 23.17% 97.55%, 17.15% 97.70%, 11.81% 97.25%, 5.87% 96.50%, 5.93% 97.88%, 2.27% 90.26%, 2.24% 90.29%, 2.44% 83.31%, 1.51% 74.25%, 2.19% 68.15%, 1.21% 58.17%, 1.67% 49.83%, 1.39% 49.82%, 1.73% 42.61%, 1.86% 34.26%, 1.83% 25.67%, 1.36% 16.49%, 2.59% 8.70%, 2.48% 8.66%, 1.12% 16.46%, 1.53% 25.69%, 1.43% 34.25%, 1.29% 42.58%, 0.90% 49.81%, 1.27% 49.81%, 0.78% 58.18%, 1.50% 68.17%, 0.95% 74.28%, 2.03% 83.35%, 1.74% 90.28%, 1.98% 90.56%, 5.58% 98.31%, 5.90% 97.12%, 11.77% 97.93%, 17.15% 98.27%, 23.17% 98.07%, 28.64% 98.44%, 35.26% 98.76%, 40.23% 99.09%, 46.92% 97.91%, 50.08% 99.77%, 51.86% 98.22%, 58.15% 98.00%, 62.93% 99.12%, 68.82% 99.36%, 75.12% 98.65%, 80.08% 99.10%, 86.92% 99.53%, 92.15% 98.76%, 94.18% 98.64%, 97.11% 93.46%, 98.61% 91.52%, 98.55% 85.46%, 98.40% 77.67%, 98.62% 69.83%, 98.19% 61.38%, 99.22% 53.29%, 99.44% 49.29%, 99.30% 44.88%, 99.53% 36.83%, 99.27% 27.68%, 98.52% 19.91%, 98.87% 11.28%, 99.43% 8.15%, 96.11% 4.59%, 94.11% 1.59%, 90.69% 2.44%, 85.03% 1.54%, 78.72% 1.72%, 73.59% 1.22%, 66.95% 1.43%, 61.58% 0.66%, 55.27% 0.79%, 50.39% 0.64%, 49.64% 0.63%, 44.42% 1.60%, 39.04% 1.37%, 32.84% 1.88%, 27.49% 1.73%, 22.07% 1.90%, 16.01% 1.08%, 10.19% 2.20%, 6.31% 2.06%, 5.59% 4.82%, 1.96% 12.68%); pointer-events: none}
+.s3 h2 {font: 400 48px/1.35 "Petit Formal Script", cursive; white-space: nowrap; margin-bottom: 4px}
+.s3 .box p {font-size: 19px}
+.s3 .act > * {padding: 10px 22px; border: 2px solid transparent; border-radius: 99px; background: linear-gradient(#1b1a1b, #080808) padding-box, linear-gradient(174deg, #f4f2ee, #8b8987 30%, #3b3a3a 55%, #c4c2be 80%, #6a6867) border-box; font: 400 17px/1.3 Cardo, serif}
+.s3 .act > *:first-child, .s3 .act > *:hover {background: linear-gradient(#8a0f0a, #430503) padding-box, linear-gradient(174deg, #f4f2ee, #8b8987 30%, #3b3a3a 55%, #c4c2be 80%, #6a6867) border-box}
+.s3 .act > *:first-child:hover {background: linear-gradient(#a8150e, #5a0805) padding-box, linear-gradient(174deg, #f4f2ee, #8b8987 30%, #3b3a3a 55%, #c4c2be 80%, #6a6867) border-box}
 
-.full {position: relative; z-index: 2; padding: 14svh var(--pad) 16svh; background: var(--ink)}
-.full h2 {font: 400 clamp(38px, 4.6vw, 70px)/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 44px}
-.pick {display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px}
-.full .pick button {width: auto; padding: 10px 24px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(228, 217, 210, .35); font: 500 16px/1.3 Poppins, sans-serif; cursor: pointer; transition: background .15s, color .15s}
-.full .pick button:hover {box-shadow: inset 0 0 0 1.5px var(--bone)}
-.full .pick [aria-pressed=true] {background: var(--bone); color: #1a0705; box-shadow: none; font-weight: 600}
-.full figure {display: grid; grid-template-columns: 3fr 2fr; gap: 16px}
-.full figure[hidden], .full figcaption {display: none}
-.full figure > div {display: grid; grid-template-columns: 1fr 1fr; gap: 16px}
-.full figure > div > :first-child:nth-last-child(odd) {grid-column: span 2}
-.full button {display: block; width: 100%; cursor: zoom-in}
-.full img {width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: 50% 0}
-.full figure > button {position: relative}
-.full figure > button img {position: absolute; inset: 0; height: 100%}
+.full {position: relative; z-index: 2; padding: 15svh var(--pad) 17svh; background: linear-gradient(var(--ink), transparent 190px calc(100% - 190px), var(--ink)), url(fundo.webp) 50% 50% / cover var(--ink)}
+.full h2 {font: 400 clamp(38px, 4.6vw, 70px)/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 26px; text-align: center}
+.pick {display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 38px}
+.pick button {padding: 10px 24px; border-radius: 99px; background: rgba(12, 4, 4, .55); box-shadow: inset 0 0 0 1.5px rgba(228, 217, 210, .35); font: 500 16px/1.3 Poppins, sans-serif; white-space: nowrap; transition: background .15s, color .15s}
+.pick button:hover {box-shadow: inset 0 0 0 1.5px var(--bone)}
+.pick [aria-pressed=true] {background: var(--bone); color: #1a0705; box-shadow: none; font-weight: 600}
+.gal {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; max-width: 1160px; min-height: min(384px, 30vw); margin: 0 auto}
+.gw {position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 30px; background: #000; text-align: left; box-shadow: 0 0 0 1.5px rgba(228, 217, 210, .28), 0 20px 44px rgba(0, 0, 0, .55); transition: transform .25s, box-shadow .25s}
+.gw:hover {transform: translateY(-5px); box-shadow: 0 0 0 2px var(--bone), 0 26px 50px rgba(0, 0, 0, .6)}
+.gw[hidden] {display: none}
+.gw img {position: absolute; top: 0; left: 50%; width: 140%; height: auto; transform: translateX(-50%)}
+.g-gothic img {transform: translateX(-54%)}
+.g-social img {transform: translateX(-54%)}
+.g-profile img {width: 150%; transform: translateX(-64%)}
+.gw span {position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 20px 12px; border-radius: 99px; background: var(--bone); color: #1a0705; white-space: nowrap}
+.gw b {font: 400 25px/1.15 Gloock, serif; letter-spacing: -.02em}
+.gw i {font: 500 14px/1.45 Poppins, sans-serif}
+.none {grid-column: 1 / -1; align-self: center; font-size: 18px; text-align: center; text-wrap: balance}
 .bio {display: flex; justify-content: center; align-items: center; gap: 48px; padding: 90px var(--pad) 100px; background: var(--ink)}
 .bio img {width: 260px; height: 260px; flex: none; border-radius: 50%; object-fit: cover}
 .bio div {max-width: 600px}
@@ -118,20 +132,32 @@ img {display: block}
 .btn {display: inline-block; margin-top: 24px; padding: 15px 30px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; transition: background .15s, color .15s}
 .btn:hover {background: #a81d12; color: #fff}
 
-dialog {width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: #0c0404; color: var(--bone); overflow: hidden}
-dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
-.top {display: flex; align-items: center; gap: 22px; padding: 14px var(--pad)}
-.top b {font: 400 26px/1 Gloock, serif; margin-right: auto}
-.top button {padding: 8px 2px; font-weight: 500; opacity: .75}
-.top button:hover {opacity: 1}
-.tabs {position: relative; display: flex; gap: 14px; padding: 4px var(--pad) 18px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #5a1812 transparent}
-.tabs button {flex: 0 0 132px; font-size: 13px; font-weight: 500; line-height: 1.3; opacity: .6}
-.tabs img {width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: 50% 0; margin-bottom: 7px}
+dialog {width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: linear-gradient(rgba(12, 4, 4, .45), rgba(12, 4, 4, .45)), url(fundo.webp) 50% 50% / cover #1a0504; color: var(--bone); overflow: auto}
+dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(0, 1fr)}
+.pop {position: relative; width: min(1080px, 100vw - 240px); margin: 24px 0; padding: 18px 18px 28px; border-radius: 34px; background: #120403; box-shadow: 0 0 0 1.5px rgba(228, 217, 210, .2), 0 30px 80px rgba(0, 0, 0, .7)}
+[data-x] {position: absolute; z-index: 2; left: calc(100% + 18px); top: 0; padding: 9px 20px; border-radius: 99px; background: var(--bone); color: #1a0705; font-weight: 600; font-size: 14px; transition: background .15s, color .15s}
+[data-x]:hover {background: #a81d12; color: #fff}
+.view {height: min(500px, 46dvh); overflow: auto; overscroll-behavior: contain; border-radius: 22px; background: #070202; scrollbar-width: thin; scrollbar-color: #7d140c transparent}
+.view img {width: 100%; height: auto}
+.view.phone img {width: min(100%, 400px); margin: 0 auto}
+.view.ref {display: grid; overflow: hidden}
+.view.ref img {width: 100%; height: 100%; min-height: 0; object-fit: contain}
+.info {display: flex; justify-content: space-between; gap: 50px; margin: 24px 14px 0}
+.info > div {min-width: 0}
+.info h3 {font: 400 46px/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 8px}
+.info p {max-width: 560px}
+.info .for a {font-weight: 600; text-decoration: underline; text-underline-offset: 3px}
+.info .say {margin-top: 8px}
+.info .btn {margin-top: 16px; padding: 11px 24px; font-size: 15px}
+.info h4 {font: 400 26px/1 Gloock, serif; margin: 8px 0 14px}
+.tabs, .refs {display: flex; flex-wrap: wrap; gap: 10px}
+.tabs {margin-top: 20px}
+.refs {display: grid; grid-template-columns: repeat(4, 84px)}
+.tabs button {width: 88px; font-size: 12px; line-height: 1.3; opacity: .75}
+.tabs img {width: 100%; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 6px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(228, 217, 210, .3)}
+.refs img {width: 100%; height: 100px; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px rgba(228, 217, 210, .3)}
 .tabs button:hover, .tabs [aria-pressed=true] {opacity: 1}
-.tabs [aria-pressed=true] img {outline: 2px solid #b32a1f; outline-offset: 2px}
-.view {overflow: auto; overscroll-behavior: contain}
-.view img {width: min(100%, 1280px); margin: 0 auto}
-.view.phone img {width: min(100%, 420px)}
+.pop [aria-pressed=true] img, .refs button:hover img {box-shadow: 0 0 0 2.5px var(--bone)}
 
 @media (min-width: 861px) and (max-height: 760px) {
 	.links {top: 15svh; gap: 9px}
@@ -167,19 +193,29 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 	.s2 .pc:not(.fo):not(.ft), .s3 .ab, .s3 .mp {display: none}
 	.s2 .fo {left: 14px; right: 14px !important; top: 9svh !important; width: auto !important}
 	.s2 .ft {left: 14px; right: 14px !important; top: calc(10.5svh + 14vw) !important; width: auto !important}
-	.s3 .bo {left: 14px !important; top: 9svh !important; width: 150vw !important}
-	.full {padding: 64px 0 70px}
-	.full h2 {margin: 0 20px 28px}
-	.pick {flex-wrap: nowrap; gap: 8px; margin-bottom: 20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none}
-	.full .pick button {flex: none; padding: 9px 20px; font-size: 15px}
-	.full figure {display: block; padding: 0 20px}
-	.full figure[hidden] {display: none}
-	.full figure > div {grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px}
-	.full figure > div > :first-child:nth-last-child(odd) {grid-column: auto}
-	.full figure > button img {position: static; height: auto; aspect-ratio: 4/5}
-	.tabs {gap: 10px; padding-bottom: 14px}
-	.tabs button {flex-basis: 98px; font-size: 12px}
-	.view.big img {width: 1100px; max-width: none}
+	.s3 .mir {display: none}
+	.s3 .in > .gate {width: 150vw}
+	.s3 .fb {width: calc(var(--oc) * 1.2)}
+	.s3 .ff {bottom: calc(var(--oc) * .06); width: calc(var(--oc) * .5)}
+	.s3 .oc, .s3 .line {bottom: 10svh}
+	.s3 .act > * {padding: 9px 17px; font-size: 16px}
+	.full {padding: 64px 0 80px}
+	.full h2 {margin: 0 20px 22px}
+	.pick {flex-wrap: nowrap; justify-content: safe center; gap: 6px; margin-bottom: 26px; padding: 0 16px; overflow-x: auto; scrollbar-width: none}
+	.pick button {flex: none; padding: 9px 12px; font-size: 13.5px}
+	.gal {grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 300px; padding: 0 20px}
+	dialog[open] {place-items: start stretch}
+	.pop {width: auto; margin: 0; min-height: 100dvh; padding: 10px 10px 30px; border-radius: 0; box-shadow: none}
+	[data-x] {position: fixed; left: auto; right: 20px; top: 20px; box-shadow: 0 6px 18px #000}
+	.view {height: 46dvh; border-radius: 18px}
+	.view:not(.phone, .ref) img {width: 190%; max-width: none}
+	.info {display: block; margin: 22px 10px 0}
+	.info h3 {font-size: 38px}
+	.tabs {display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px}
+	.tabs button {width: auto; font-size: 11.5px}
+	.info h4 {margin: 28px 0 12px}
+	.refs {grid-template-columns: repeat(4, 1fr); gap: 8px}
+	.refs img {height: 104px}
 	.end {justify-content: center; align-items: flex-end; min-height: max(780px, 92svh); padding: 40px 20px 60px; text-align: center}
 	.end::before {content: ""; position: absolute; inset: 4svh 0; background: linear-gradient(#7d140c 42%, #2a0a07 58%); -webkit-mask: url(morte.webp) 0 50% / contain no-repeat; mask: url(morte.webp) 0 50% / contain no-repeat}
 	.end > div {position: relative}
@@ -202,7 +238,7 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 
 <header class="home s0"><div class="in">
   <img class="bg" src="fundo.webp" alt="">
-  <p class="hi">janitor profiles, bots and sillytavern stuff, made with love and a little bit of magicka.</p>
+  <p class="hi" style="text-wrap: balance">made with love and a little bit of magicka.</p>
   <img class="oc" src="oc.webp" alt="my oc, a pale girl with white hair tied up, in a white shirt with straps around her arms">
   <h1 class="name">canibalis</h1>
 <div class="stain" aria-hidden="true"><span class="name">canibalis</span></div>
@@ -249,29 +285,28 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
   </div></section>
 
   <section class="sc s3" inert><div class="in">
-    <img class="bg" src="mato.webp" alt="">
-    <div class="pc bo" style="left: var(--pad); top: 13svh; width: min(41vw, 84svh)"><img src="m-bots.webp" alt=""></div>
-    <div class="pc ab" style="right: var(--pad); top: 13svh; width: min(25vw, 350px)"><img src="m-about.webp?v=3" alt=""></div>
-    <div class="pc mp" style="right: var(--pad); top: calc(15.5svh + min(25vw, 350px) * 1.327); width: min(25vw, 350px)"><img src="m-post.webp" alt=""></div>
+    <img class="bg" src="l-fundo.webp" alt="" loading="lazy" decoding="async">
+    <img class="gate" src="l-portao.webp" alt="" loading="lazy" decoding="async">
+    <img class="fb" src="l-flores-tras.webp" alt="" loading="lazy" decoding="async">
+    <img class="mir" src="l-espelho.webp" alt="" loading="lazy" decoding="async">
+    <img class="line" src="l-contorno.webp" alt="" loading="lazy" decoding="async">
     <img class="oc" src="oc.webp" alt="">
-    <div class="box"><h2>my profile</h2><p>this one is the css of my own profile :p</p><div class="act"><a href="https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis">see it live</a><button data-see="profile">see the whole page</button></div></div>
+    <img class="ff" src="l-flores-frente.webp" alt="" loading="lazy" decoding="async">
+    <img class="ff" src="l-flores-frente.webp" alt="" loading="lazy" decoding="async">
+    <div class="box"><h2>black gothic</h2><p>this one is for <a href="https://janitorai.com/profiles/8ccc3f84-b4f3-4ac9-a54a-27f4bc4f74c1_profile-of-loviyn">@loviyn</a>.</p><div class="act"><a href="https://janitorai.com/profiles/8ccc3f84-b4f3-4ac9-a54a-27f4bc4f74c1_profile-of-loviyn">see it live</a><button data-see="gothic">see the whole page</button></div></div>
   </div></section>
 </div>
 </div>
 
 <section class="full" id="css">
-  <h2>the css, in full</h2>
-  <div class="pick"></div>
-  <div>
-    <figure><figcaption>tarot</figcaption><button data-see="tarot"><img src="g-tarot.webp" alt="full page of the tarot css" loading="lazy" decoding="async" width="1280" height="4555"></button>
-      <div><button data-see="tarot" data-v="bot"><img src="p-tarot-bot.webp" alt="tarot css, bot hover" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="filtro"><img src="p-tarot-filtro.webp" alt="tarot css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="pick"><img src="p-tarot-pick.webp" alt="tarot css, pick a card" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="friends"><img src="p-tarot-friends.webp" alt="tarot css, friends" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="menu"><img src="p-tarot-menu.webp" alt="tarot css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="tarot" data-v="notif"><img src="p-tarot-notif.webp" alt="tarot css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button></div>
-    </figure>
-    <figure><figcaption>social</figcaption><button data-see="social"><img src="g-social.webp" alt="full page of the social css" loading="lazy" decoding="async" width="1280" height="2470"></button>
-      <div><button data-see="social" data-v="filtro"><img src="p-social-filtro.webp" alt="social css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="menu"><img src="p-social-menu.webp" alt="social css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="notif"><img src="p-social-notif.webp" alt="social css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="escuro"><img src="p-social-escuro.webp" alt="social css, dark mode" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="foto"><img src="p-social-foto.webp" alt="social css, photo open" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="social" data-v="story"><img src="p-social-story.webp" alt="social css, story" loading="lazy" decoding="async" width="1280" height="800"></button></div>
-    </figure>
-    <figure><figcaption>my profile</figcaption><button data-see="profile"><img src="g-profile.webp?v=3" alt="full page of the css of my profile" loading="lazy" decoding="async" width="1280" height="3723"></button>
-      <div><button data-see="profile" data-v="filtro"><img src="p-profile-filtro.webp" alt="profile css, filters" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="profile" data-v="menu"><img src="p-profile-menu.webp" alt="profile css, menu" loading="lazy" decoding="async" width="1280" height="800"></button><button data-see="profile" data-v="notif"><img src="p-profile-notif.webp" alt="profile css, notifications" loading="lazy" decoding="async" width="1280" height="800"></button></div>
-    </figure>
+  <h2>all my css</h2>
+  <div class="pick"><button data-k="" aria-pressed="true">all</button><button data-k="commissions" aria-pressed="false">commissions</button><button data-k="templates" aria-pressed="false">free templates</button><button data-k="sites" aria-pressed="false">sites</button></div>
+  <div class="gal">
+    <button class="gw g-gothic" data-see="gothic" data-c="commissions"><img src="g-gothic.webp" alt="" loading="lazy" decoding="async"><span><b>black gothic</b><i>for @loviyn</i></span></button>
+    <button class="gw g-tarot" data-see="tarot" data-c="commissions"><img src="g-tarot.webp" alt="" loading="lazy" decoding="async"><span><b>tarot</b><i>for @canibaI</i></span></button>
+    <button class="gw g-social" data-see="social" data-c="templates"><img src="g-social.webp" alt="" loading="lazy" decoding="async"><span><b>social</b><i>free template</i></span></button>
+    <button class="gw g-profile" data-see="profile" data-c=""><img src="g-profile.webp?v=3" alt="" loading="lazy" decoding="async"><span><b>my profile</b><i>for me</i></span></button>
+    <p class="none" hidden>nothing here for now, come back later&nbsp;:)</p>
   </div>
 </section>
 
@@ -285,10 +320,15 @@ dialog[open] {display: grid; grid-template-rows: auto auto minmax(0, 1fr)}
 </section>
 <footer class="foot">© 2026 canibalis. all rights reserved.</footer>
 
-<dialog aria-label="css prints">
-  <div class="top"><b></b><button data-x>close</button></div>
-  <div class="tabs"></div>
-  <div class="view" tabindex="0"><img alt=""></div>
+<dialog aria-labelledby="dn">
+  <div class="pop">
+    <button data-x>close</button>
+    <div class="view" tabindex="0"><img alt=""></div>
+    <div class="info">
+      <div><h3 id="dn"></h3><p class="for"></p><p class="say"></p><a class="btn" href="#"></a><div class="tabs"></div></div>
+      <div class="rf"><h4>references</h4><div class="refs"></div></div>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -362,41 +402,66 @@ $$('[data-copy]').forEach(b => {
 		setTimeout(() => el.textContent = old, 1800);
 	};
 });
-const figs = $$('figure', full), pick = $('.pick');
-pick.innerHTML = figs.map(f => `<button>${$('figcaption', f).textContent}</button>`).join('');
-const swap = i => figs.forEach((f, j) => {f.hidden = i !== j; pick.children[j].setAttribute('aria-pressed', i === j)});
-[...pick.children].forEach((b, i) => b.onclick = () => swap(i));
-swap(0);
-const d = $('dialog'), view = $('.view'), tabs = $('.tabs');
-const PRINTS = {
-	tarot: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["pick", "pick a card"], ["friends", "friends"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]],
-	social: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["escuro", "dark mode"], ["foto", "photo open"], ["story", "story"], ["cel", "on phone"]],
-	profile: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
+const pick = $$('.pick button'), works = $$('.gw');
+pick.forEach(b => b.onclick = () => {
+	const k = b.dataset.k;
+	pick.forEach(x => x.setAttribute('aria-pressed', x === b));
+	works.forEach(w => w.hidden = !!k && w.dataset.c !== k);
+	$('.none').hidden = works.some(w => !w.hidden);
+});
+const d = $('dialog'), view = $('.view'), tabs = $('.tabs'), refs = $('.refs');
+const WORKS = {
+	gothic: {
+		name: 'black gothic', who: '@loviyn', url: 'https://janitorai.com/profiles/8ccc3f84-b4f3-4ac9-a54a-27f4bc4f74c1_profile-of-loviyn', live: 'see it live',
+		say: "we only had one thing in mind, a gothic profile in black and white. i added the red to match her oc, since i had more creative freedom with this one. we also played around a lot with the images, layering them on top of each other.",
+		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 8
+	},
+	tarot: {
+		name: 'tarot', who: '@canibaI', url: 'https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i', live: 'see it live',
+		say: 'i already had a really old tarot css lying around, so i thought "hm, why not do something like that again?" and ended up making this one for her.',
+		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["pick", "pick a card"], ["friends", "friends"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
+	},
+	social: {
+		name: 'social', url: 'https://payhip.com/b/UgVMu', live: 'get it on payhip',
+		prints: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["escuro", "dark mode"], ["foto", "photo open"], ["story", "story"], ["cel", "on phone"]]
+	},
+	profile: {
+		name: 'my profile', url: 'https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis', live: 'see it live', say: 'this one is the css of my own profile :p',
+		prints: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
+	}
 };
-const pic = (t, v) => `${t}-${v}.webp?v=3`;
-const mini = (t, v) => `p-${t}-${v}.webp`;
-function show(t, v) {
+function show(b, src, alt, kind) {
 	const im = $('img', view);
-	im.src = pic(t, v);
-	im.alt = `${t} css, ${PRINTS[t].find(p => p[0] === v)[1]}`;
-	view.className = 'view' + (v === 'cel' ? ' phone' : '');
-	view.scrollTop = 0;
-	$$('button', tabs).forEach(b => {
-		b.setAttribute('aria-pressed', b.dataset.p === v);
-		if (b.dataset.p === v) tabs.scrollLeft = b.offsetLeft - tabs.offsetWidth / 2 + b.offsetWidth / 2;
-	});
+	im.src = src;
+	im.alt = alt;
+	view.className = 'view ' + kind;
+	const mid = () => view.scrollTo((view.scrollWidth - view.clientWidth) / 2, 0);
+	mid();
+	im.onload = mid;
+	$$('.tabs button, .refs button', d).forEach(x => x.setAttribute('aria-pressed', x === b));
 }
 $$('[data-see]').forEach(b => b.onclick = () => {
-	const t = b.dataset.see;
-	$('b', d).textContent = t === 'profile' ? 'my profile' : t;
-	tabs.innerHTML = PRINTS[t].map(([v, n]) => `<button data-p="${v}"><img src="${mini(t, v)}" alt="">${n}</button>`).join('');
-	$$('button', tabs).forEach(x => x.onclick = () => show(t, x.dataset.p));
+	const t = b.dataset.see, w = WORKS[t], go = $('.info .btn', d);
+	$('h3', d).textContent = w.name;
+	$('.for', d).innerHTML = w.who ? `for <a href="${w.url}">${w.who}</a>` : '';
+	$('.say', d).textContent = w.say || '';
+	go.href = w.url;
+	go.textContent = w.live;
+	tabs.innerHTML = w.prints.map(([v, n]) => `<button><img src="p-${t}-${v}.webp" alt="">${n}</button>`).join('');
+	refs.innerHTML = Array.from({length: w.refs || 0}, (_, i) => `<button><img src="r-${t}-${i + 1}.webp" alt="reference ${i + 1}"></button>`).join('');
+	$('.rf', d).hidden = !w.refs;
+	$$('button', tabs).forEach((x, i) => x.onclick = () => show(x, `${t}-${w.prints[i][0]}.webp?v=3`, `${w.name} css, ${w.prints[i][1]}`, w.prints[i][0] === 'cel' ? 'phone' : ''));
+	$$('button', refs).forEach((x, i) => x.onclick = () => {
+		show(x, `r-${t}-${i + 1}.webp`, `reference ${i + 1} of the ${w.name} css`, 'ref');
+		view.scrollIntoView({block: 'nearest'});
+	});
 	d.showModal();
-	show(t, b.dataset.v || 'pc');
+	d.scrollTop = 0;
+	tabs.firstChild.onclick();
 	document.documentElement.style.overflow = 'hidden';
 });
 $('[data-x]').onclick = () => d.close();
-view.onclick = () => innerWidth < 861 && !view.classList.contains('phone') && view.classList.toggle('big');
+d.onclick = e => e.target === d && d.close();
 d.onclose = () => {document.documentElement.style.overflow = ''};
 </script>
 </body>
