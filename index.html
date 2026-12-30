@@ -98,28 +98,6 @@ img {display: block}
 .s3 .act > *:first-child, .s3 .act > *:hover {background: linear-gradient(#8a0f0a, #430503) padding-box, linear-gradient(174deg, #f4f2ee, #8b8987 30%, #3b3a3a 55%, #c4c2be 80%, #6a6867) border-box}
 .s3 .act > *:first-child:hover {background: linear-gradient(#a8150e, #5a0805) padding-box, linear-gradient(174deg, #f4f2ee, #8b8987 30%, #3b3a3a 55%, #c4c2be 80%, #6a6867) border-box}
 
-.full {position: relative; z-index: 2; padding: 15svh var(--pad) 17svh; background: linear-gradient(var(--ink), transparent 190px calc(100% - 190px), var(--ink)), url(fundo.webp) 50% 50% / cover var(--ink)}
-.full h2 {font: 400 clamp(38px, 4.6vw, 70px)/1 Gloock, serif; letter-spacing: -.03em; margin-bottom: 26px; text-align: center}
-.pick {display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 38px}
-.pick button {padding: 10px 24px; border-radius: 99px; background: rgba(12, 4, 4, .55); box-shadow: inset 0 0 0 1.5px rgba(228, 217, 210, .35); font: 500 16px/1.3 Poppins, sans-serif; white-space: nowrap; transition: background .15s, color .15s}
-.pick button:hover {box-shadow: inset 0 0 0 1.5px var(--bone)}
-.pick [aria-pressed=true] {background: var(--bone); color: #1a0705; box-shadow: none; font-weight: 600}
-.gal {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; max-width: 1160px; min-height: min(384px, 30vw); margin: 0 auto}
-.gw {position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 30px; background: #000; text-align: left; box-shadow: 0 0 0 1.5px rgba(228, 217, 210, .28), 0 20px 44px rgba(0, 0, 0, .55); transition: transform .25s, box-shadow .25s}
-.gw:hover {transform: translateY(-5px); box-shadow: 0 0 0 2px var(--bone), 0 26px 50px rgba(0, 0, 0, .6)}
-.gw[hidden] {display: none}
-.gw img {position: absolute; top: 0; left: 50%; width: 140%; height: auto; transform: translateX(-50%)}
-.g-gothic img {transform: translateX(-54%)}
-.g-social img {transform: translateX(-54%)}
-.g-profile img {width: 150%; transform: translateX(-64%)}
-.g-pair img {width: 100%}
-.gw span {position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 20px 12px; border-radius: 99px; background: var(--bone); color: #1a0705; white-space: nowrap}
-.gw b {font: 400 25px/1.15 Gloock, serif; letter-spacing: -.02em}
-.gw i {font: 500 14px/1.45 Poppins, sans-serif}
-.g-pair span {display: block; padding: 12px 22px 13px; border-radius: 24px}
-.g-pair b, .g-pair i {display: block}
-.g-pair b {font-size: clamp(19px, 1.75vw, 25px)}
-.none {grid-column: 1 / -1; align-self: center; font-size: 18px; text-align: center; text-wrap: balance}
 .bio {display: flex; justify-content: center; align-items: center; gap: 48px; padding: 90px var(--pad) 100px; background: var(--ink)}
 .bio img {width: 260px; height: 260px; flex: none; border-radius: 50%; object-fit: cover}
 .bio div {max-width: 600px}
@@ -127,7 +105,7 @@ img {display: block}
 .bio p {font-size: 16px; line-height: 1.65}
 .bio p + p {margin-top: 11px}
 .me {font: italic 400 1.2em/1 "DM Serif Text", serif}
-.end {position: relative; z-index: 2; display: flex; align-items: center; gap: 9vw; padding: 4svh var(--pad) 10svh 0; background: var(--ink)}
+.end {position: relative; z-index: 2; display: flex; align-items: center; gap: 9vw; padding: 10svh var(--pad) 10svh 0; background: var(--ink)}
 .end img {flex: none; width: min(34vw, 40svh); height: auto}
 .end h2 {font: 400 clamp(29px, 4vw, 60px)/1.1 Gloock, serif; letter-spacing: -.02em; word-spacing: .08em; margin-bottom: 14px; text-wrap: balance}
 .acts {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px}
@@ -207,12 +185,6 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 	.s3 .ff {bottom: calc(var(--oc) * .06); width: calc(var(--oc) * .5)}
 	.s3 .oc, .s3 .line {bottom: 10svh}
 	.s3 .act > * {padding: 9px 17px; font-size: 16px}
-	.full {padding: 64px 0 80px}
-	.full h2 {margin: 0 20px 22px}
-	.pick {flex-wrap: nowrap; justify-content: safe center; gap: 6px; margin-bottom: 26px; padding: 0 16px; overflow-x: auto; scrollbar-width: none}
-	.pick button {flex: none; padding: 9px 12px; font-size: 13.5px}
-	.g-pair b {font-size: min(5.9vw, 25px)}
-	.gal {grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 300px; padding: 0 20px}
 	dialog[open] {place-items: start stretch}
 	.pop {width: auto; margin: 0; min-height: 100dvh; padding: 10px 10px 30px; border-radius: 0; box-shadow: none}
 	[data-x] {position: fixed; left: auto; right: 20px; top: 20px; box-shadow: 0 6px 18px #000}
@@ -243,7 +215,7 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 <nav class="nav">
   <a href="#home" data-go="home">canibalis</a>
   <button type="button" aria-expanded="false">menu</button>
-  <div><a href="#about" data-go="about">about</a><a href="#css" data-go="css">my css</a><a href="sillytavern.html">sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div>
+  <div><a href="#about" data-go="about">about</a><a href="my-css.html">my css</a><a href="sillytavern.html">sillytavern</a><a href="commissions.html">commissions</a><a href="recommendations.html">recommendations</a></div>
 </nav>
 
 <header class="home s0"><div class="in">
@@ -308,25 +280,12 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
 </div>
 </div>
 
-<section class="full" id="css">
-  <h2>all my css</h2>
-  <div class="pick"><button data-k="" aria-pressed="true">all</button><button data-k="commissions" aria-pressed="false">commissions</button><button data-k="templates" aria-pressed="false">free templates</button><button data-k="sites" aria-pressed="false">sites</button></div>
-  <div class="gal">
-    <button class="gw g-pair" data-see="pair" data-c="commissions"><img src="g-pair.webp" alt="" loading="lazy" decoding="async"><span><b>folk horror / southern gothic</b><i>for @fetid and @haint</i></span></button>
-    <button class="gw g-gothic" data-see="gothic" data-c="commissions"><img src="g-gothic.webp" alt="" loading="lazy" decoding="async"><span><b>black gothic</b><i>for @loviyn</i></span></button>
-    <button class="gw g-tarot" data-see="tarot" data-c="commissions"><img src="g-tarot.webp" alt="" loading="lazy" decoding="async"><span><b>tarot</b><i>for @canibaI</i></span></button>
-    <button class="gw g-social" data-see="social" data-c="templates"><img src="g-social.webp" alt="" loading="lazy" decoding="async"><span><b>social</b><i>free template</i></span></button>
-    <button class="gw g-profile" data-see="profile" data-c=""><img src="g-profile.webp?v=3" alt="" loading="lazy" decoding="async"><span><b>my profile</b><i>for me</i></span></button>
-    <p class="none" hidden>nothing here for now, come back later&nbsp;:)</p>
-  </div>
-</section>
-
 <section class="end" id="commissions">
   <img src="morte.webp" alt="" loading="lazy" decoding="async" width="822" height="1530">
   <div>
     <h2>want a css made for you?</h2>
     <p>message me on discord or by email and we figure it out there.</p>
-    <div class="acts"><button class="btn" data-copy>copy @eroguroism</button><a class="btn" href="mailto:canibalis@proton.me">email me</a><a class="btn" href="commissions.html">prices and info</a></div>
+    <div class="acts"><button class="btn" data-copy>copy @eroguroism</button><a class="btn" href="mailto:canibalis@proton.me">email me</a><a class="btn" href="commissions.html">prices and info</a><a class="btn" href="my-css.html">see all my css</a></div>
   </div>
 </section>
 <footer class="foot">© 2026 canibalis. all rights reserved.</footer>
@@ -342,9 +301,10 @@ dialog[open] {display: grid; place-items: center; grid-template-columns: minmax(
   </div>
 </dialog>
 
+<script src="works.js"></script>
 <script>
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const stage = $('.stage'), sc = $$('.sc'), inn = $$('.sc .in'), nav = $('.nav'), full = $('.full'), bio = $('.bio'), names = $$('.name'), STEP = 1.3, HOLD = .4;
+const stage = $('.stage'), sc = $$('.sc'), inn = $$('.sc .in'), nav = $('.nav'), end = $('.end'), bio = $('.bio'), names = $$('.name'), STEP = 1.3, HOLD = .4;
 const goes = $$('div a', nav), last = sc.map(() => -1);
 let H = 1, W = 1, top0 = 0, topF = 0, topB = 0, cur = -1, dark, over, on;
 function fit() {
@@ -358,7 +318,7 @@ function fit() {
 function size() {
 	H = $('.pin').offsetHeight;
 	top0 = stage.offsetTop;
-	topF = full.offsetTop;
+	topF = end.offsetTop;
 	topB = bio.offsetTop;
 	if (W !== innerWidth) {W = innerWidth; fit()}
 	draw();
@@ -380,7 +340,7 @@ function draw() {
 		}
 	});
 	if (now !== cur) {cur = now; sc.forEach((s, i) => s.inert = i !== cur)}
-	const b = f < 40 || (scrollY > H * .5 && scrollY < top0 - 2), a = top === 1 && !b, c = f < H / 2 && $('.end').offsetTop - scrollY > H / 2 ? 'css' : f < H / 2 || scrollY < topB - H / 2 ? '' : scrollY < top0 - H / 2 ? 'about' : String(cur);
+	const b = f < 40 || (scrollY > H * .5 && scrollY < top0 - 2), a = top === 1 && !b, c = f < H / 2 || scrollY < topB - H / 2 ? '' : scrollY < top0 - H / 2 ? 'about' : String(cur);
 	if (a !== dark) nav.classList.toggle('dark', dark = a);
 	if (b !== over) nav.classList.toggle('over', over = b);
 	if (c !== on) {on = c; goes.forEach(g => g.classList.toggle('on', g.dataset.go === on))}
@@ -394,7 +354,7 @@ W = 0;
 size();
 document.fonts.ready.then(fit);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, menu = $('button', nav);
-const to = (g, how) => scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : g === 'css' ? topF + (W < 861 ? -30 : 10) : top0 + g * STEP * H, behavior: how});
+const to = (g, how) => scrollTo({top: g === 'home' ? 0 : g === 'about' ? topB - 60 : top0 + g * STEP * H, behavior: how});
 const flip = v => menu.setAttribute('aria-expanded', nav.classList.toggle('open', v));
 menu.onclick = () => flip();
 nav.onclick = e => {
@@ -404,7 +364,8 @@ nav.onclick = e => {
 	flip(false);
 	to(g, calm ? 'auto' : 'smooth');
 };
-const from = {'#about': 'about', '#css': 'css'}[location.hash];
+if (location.hash === '#css') location.replace('my-css.html');
+const from = {'#about': 'about'}[location.hash];
 if (from) addEventListener('load', () => {size(); to(from, 'auto')});
 $$('[data-copy]').forEach(b => {
 	const el = $('span', b) || b, old = el.textContent;
@@ -413,71 +374,6 @@ $$('[data-copy]').forEach(b => {
 		setTimeout(() => el.textContent = old, 1800);
 	};
 });
-const pick = $$('.pick button'), works = $$('.gw');
-pick.forEach(b => b.onclick = () => {
-	const k = b.dataset.k;
-	pick.forEach(x => x.setAttribute('aria-pressed', x === b));
-	works.forEach(w => w.hidden = !!k && w.dataset.c !== k);
-	$('.none').hidden = works.some(w => !w.hidden);
-});
-const d = $('dialog'), view = $('.view'), tabs = $('.tabs'), refs = $('.refs');
-const WORKS = {
-	pair: {
-		name: 'folk horror / southern gothic', who: ['@fetid', '@haint'], url: ['https://janitorai.com/profiles/1e23d268-ecf0-48da-8fd4-e71ecc364029_profile-of-fetid', 'https://janitorai.com/profiles/b34c4a21-84ad-4d0c-aa43-29773363d463_profile-of-haint'],
-		say: "<p>I already loved their bots, and then they sent me a board that was basically <b>Blair Witch</b> (and I couldn't help getting inspired by <b>Ethel Cain</b> too).</p><p>In the south, people hang bottles on trees to catch haints, so I put Haint's name <b>in jars and left them glowing</b>. Fetid got the woods, with everything <b>tied together out of sticks</b>.</p><p>If you look closely, you can find each of them on the other's page.</p>",
-		prints: [["fetid-pc", "fetid"], ["haint-pc", "haint"], ["fetid-bot", "fetid, bot hover"], ["haint-bot", "haint, bot hover"], ["fetid-filtro", "fetid, filters"], ["haint-filtro", "haint, filters"], ["fetid-menu", "fetid, menu"], ["haint-menu", "haint, menu"], ["fetid-cel", "fetid on phone"], ["haint-cel", "haint on phone"]], refs: 6
-	},
-	gothic: {
-		name: 'black gothic', who: '@loviyn', url: 'https://janitorai.com/profiles/8ccc3f84-b4f3-4ac9-a54a-27f4bc4f74c1_profile-of-loviyn', live: 'see it live',
-		say: "<p>I always come back to gothic things. <b>Black, white and red</b> are the colors I love the most, and I don't think I'll ever be done with them.</p><p>She let me do what I wanted, so I covered the page in <b>lace, old frames and flowers</b>.</p>",
-		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 3
-	},
-	tarot: {
-		name: 'tarot', who: '@canibaI', url: 'https://janitorai.com/profiles/844e60fe-6a0d-47f6-a78f-d67f361f768d_profile-of-caniba-i', live: 'see it live',
-		say: "<p>I'm weak for anything mystical. I read tarot too, so I chose the cards slowly, one by one, until <b>each of them belonged to its part of the profile</b>.</p><p>She loves red, so I gave her <b>all the red I had</b>. Her favorite bots and her friends are behind the cards. Pick one, and someone will be there.</p>",
-		prints: [["pc", "full page"], ["bot", "bot hover"], ["filtro", "filters"], ["pick", "pick a card"], ["friends", "friends"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]], refs: 6
-	},
-	social: {
-		name: 'social', url: 'https://payhip.com/b/UgVMu', live: 'get it on payhip',
-		prints: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["escuro", "dark mode"], ["foto", "photo open"], ["story", "story"], ["cel", "on phone"]]
-	},
-	profile: {
-		name: 'my profile', url: 'https://janitorai.com/profiles/3fc966e7-b925-4c59-904b-6f8bedb62e4a_profile-of-canibalis', live: 'see it live', say: 'this one is the css of my own profile :p',
-		prints: [["pc", "full page"], ["filtro", "filters"], ["menu", "menu"], ["notif", "notifications"], ["cel", "on phone"]]
-	}
-};
-function show(b, src, alt, kind) {
-	const im = $('img', view);
-	im.src = src;
-	im.alt = alt;
-	view.className = 'view ' + kind;
-	view.scrollTop = 0;
-	$$('.tabs button, .refs button', d).forEach(x => x.setAttribute('aria-pressed', x === b));
-}
-$$('[data-see]').forEach(b => b.onclick = () => {
-	const t = b.dataset.see, w = WORKS[t], go = $('.info .btn', d);
-	$('h3', d).textContent = w.name;
-	$('.for', d).innerHTML = w.who ? 'for ' + [w.who].flat().map((n, i) => `<a href="${[w.url].flat()[i]}">${n}</a>`).join(' and ') : '';
-	$('.say', d).innerHTML = w.say || '';
-	go.hidden = !w.live;
-	go.href = w.url;
-	go.textContent = w.live || '';
-	tabs.innerHTML = w.prints.map(([v, n]) => `<button><img src="p-${t}-${v}.webp" alt="">${n}</button>`).join('');
-	refs.innerHTML = Array.from({length: w.refs || 0}, (_, i) => `<button><img src="ref-${t}-${i + 1}.webp" alt="reference ${i + 1}"></button>`).join('');
-	$('.rf', d).hidden = !w.refs;
-	$$('button', tabs).forEach((x, i) => x.onclick = () => show(x, `${t}-${w.prints[i][0]}.webp?v=3`, `${w.name} css, ${w.prints[i][1]}`, {cel: 'phone', pc: 'whole'}[w.prints[i][0].split('-').pop()] || ''));
-	$$('button', refs).forEach((x, i) => x.onclick = () => {
-		show(x, `ref-${t}-${i + 1}.webp`, `reference ${i + 1} of the ${w.name} css`, 'ref');
-		view.scrollIntoView({block: 'nearest'});
-	});
-	d.showModal();
-	d.scrollTop = 0;
-	tabs.firstChild.onclick();
-	document.documentElement.style.overflow = 'hidden';
-});
-$('[data-x]').onclick = () => d.close();
-d.onclick = e => {if (e.target === d) d.close()};
-d.onclose = () => {document.documentElement.style.overflow = ''};
 </script>
 </body>
 </html>
